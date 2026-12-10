@@ -1,6 +1,6 @@
 ---
-# Nom affiché sur le site (provisoire, à confirmer)
-nom: "Hoodie noir délavé"
+# Nom affiché sur le site
+nom: "Washed Hoodie"
 categorie: Hauts
 # Prix affiché à titre indicatif (laisser vide pour le masquer). Aucun achat en ligne.
 prix: "90 €"
