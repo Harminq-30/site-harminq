@@ -7,7 +7,7 @@ ordre: 2
 photos:
   - /images/produits/hoodie-noir-face.jpg
   - /images/produits/hoodie-noir-dos.jpg
-# Photos portées : affichées en premier sur la fiche produit
+# Photos portées : affichées sous les photos détourées sur la fiche produit
 photosPortees:
   - /images/produits/hoodie-noir-porte-face.jpg
   - /images/produits/hoodie-noir-porte-dos.jpg

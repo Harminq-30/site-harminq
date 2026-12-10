@@ -1,5 +1,5 @@
 ---
-// Fiche produit : photos à gauche (portées puis détourées), informations à droite.
+// Fiche produit : photos à gauche (détourées puis portées), informations à droite.
 // Sur mobile : les photos défilent de côté avec un compteur, les informations sont dessous.
 // Site vitrine : aucun prix, aucune taille à choisir, aucun bouton d'achat.
 import { getCollection } from 'astro:content';
@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 const { produit } = Astro.props;
 const { nom, details, photos, photosPortees } = produit.data;
-const toutesLesPhotos = [...photosPortees, ...photos];
+const toutesLesPhotos = [...photos, ...photosPortees]; // packshots d'abord, puis photos portées
 const description = produit.body?.trim();
 const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !== produit.id)).length;
 ---

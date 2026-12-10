@@ -7,7 +7,7 @@ ordre: 1
 photos:
   - /images/produits/tee-healin-face.jpg
   - /images/produits/tee-healin-dos.jpg
-# Photos portées : affichées en premier sur la fiche produit
+# Photos portées : affichées sous les photos détourées sur la fiche produit
 photosPortees:
   - /images/produits/tee-healin-porte-face.jpg
   - /images/produits/tee-healin-porte-dos.jpg
