@@ -5,6 +5,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import GrilleProduits from '../../sections/GrilleProduits.astro';
+import GuideTailles from '../../composants/GuideTailles.astro';
 
 export async function getStaticPaths() {
   const produits = await getCollection('produits', (p) => !p.data.masque);
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { produit } = Astro.props;
-const { nom, prix, details, photos, photosPortees } = produit.data;
+const { nom, prix, details, photos, photosPortees, guideTailles } = produit.data;
 const toutesLesPhotos = [...photos, ...photosPortees]; // packshots d'abord, puis photos portées
 const description = produit.body?.trim();
 const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !== produit.id)).length;
@@ -38,6 +39,7 @@ const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !=
             {details.map((d) => <li>{d}</li>)}
           </ul>
         )}
+        {guideTailles && <GuideTailles guide={guideTailles} />}
         <a href="/" class="fiche__retour">← Retour</a>
       </div>
     </div>

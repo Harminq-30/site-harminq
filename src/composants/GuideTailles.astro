@@ -1,0 +1,56 @@
+---
+// Guide des tailles : lien discret qui déplie un tableau des mesures.
+// Les valeurs se modifient dans la fiche du produit (contenus/produits/…, partie guideTailles).
+// Information seulement : aucun choix de taille, aucun achat.
+interface Props {
+  guide: { unite: string; tailles: string[]; mesures: { nom: string; valeurs: string[] }[] };
+}
+const { guide } = Astro.props;
+---
+<details class="guide">
+  <summary class="guide__titre">Guide des tailles <span class="guide__signe" aria-hidden="true">+</span></summary>
+  <div class="guide__contenu">
+    <div class="guide__defilement">
+      <table class="guide__tableau">
+        <caption class="guide__legende">Mesures du vêtement à plat, en {guide.unite}</caption>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            {guide.tailles.map((t) => <th scope="col">{t}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {guide.mesures.map((m) => (
+            <tr>
+              <th scope="row">{m.nom}</th>
+              {m.valeurs.map((v) => <td>{v}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>
+
+<style>
+  .guide { margin-top: 24px; border-top: 1px solid var(--bordure); border-bottom: 1px solid var(--bordure); }
+  .guide__titre {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; cursor: pointer; list-style: none; font-size: var(--taille-petit);
+  }
+  .guide__titre::-webkit-details-marker { display: none; }
+  .guide__signe { transition: transform 0.3s var(--courbe); }
+  .guide[open] .guide__signe { transform: rotate(45deg); }
+  .guide__contenu { padding-bottom: 16px; }
+  .guide__defilement { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .guide__tableau {
+    width: 100%; border-collapse: collapse; font-size: var(--taille-petit);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .guide__legende { caption-side: bottom; text-align: left; padding-top: 10px; color: var(--texte-discret); text-transform: none; }
+  .guide__tableau th, .guide__tableau td { padding: 7px 10px 7px 0; text-align: right; border-bottom: 1px solid var(--bordure); }
+  .guide__tableau th[scope='row'] { text-align: left; font-weight: 400; color: var(--texte-discret); padding-right: 16px; }
+  .guide__tableau thead th { font-weight: 500; }
+  .guide__tableau thead th:not(:first-child) { width: 11%; } /* colonnes de tailles de même largeur */
+  .guide__tableau tbody tr:last-child th, .guide__tableau tbody tr:last-child td { border-bottom: 0; }
+</style>

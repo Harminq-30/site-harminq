@@ -28,6 +28,11 @@ const produits = defineCollection({
     photos: z.array(z.string()).min(1),
     photosPortees: z.array(z.string()).default([]),
     details: z.array(z.string()).default([]),
+    guideTailles: z.object({
+      unite: z.string().default('cm'),
+      tailles: z.array(z.string()),
+      mesures: z.array(z.object({ nom: z.string(), valeurs: z.array(z.string()) })),
+    }).optional(),
     masque: z.boolean().default(false),
   }),
 });
