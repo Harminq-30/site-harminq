@@ -102,6 +102,11 @@ const tousLesLiens = [...reglages.menuGauche, ...reglages.menuDroite];
   const menu = document.querySelector<HTMLElement>('[data-menu-mobile]');
   const libelle = document.querySelector<HTMLElement>('[data-menu-libelle]');
 
+  // Hauteur réelle de l'en-tête, utilisée par la grille plein écran
+  const majHauteur = () => entete && document.documentElement.style.setProperty('--hauteur-entete-reelle', `${entete.offsetHeight}px`);
+  majHauteur();
+  window.addEventListener('resize', majHauteur);
+
   if (entete && bouton && menu && libelle) {
     const fermer = () => {
       menu.classList.remove('est-ouvert');

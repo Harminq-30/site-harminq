@@ -3,16 +3,17 @@
 // Le nom apparaît discrètement au survol (ordinateur). Aucun prix, aucun achat.
 // "categories" vide = tous les produits. Nombre de colonnes : contenus/theme.json > grille.
 import { getCollection } from 'astro:content';
+import theme from '../../contenus/theme.json';
 
-interface Props { categories?: string[]; collection?: string; exclure?: string }
-const { categories = [], collection, exclure } = Astro.props;
+interface Props { categories?: string[]; collection?: string; exclure?: string; pleinEcran?: boolean }
+const { categories = [], collection, exclure, pleinEcran = theme.grille.pleinEcran } = Astro.props;
 const produits = (await getCollection('produits', (p) =>
   !p.data.masque && p.id !== exclure &&
   (categories.length === 0 || categories.includes(p.data.categorie)) &&
   (!collection || p.data.collection === collection)
 )).sort((a, b) => a.data.ordre - b.data.ordre);
 ---
-<section class="grille" aria-label="Produits">
+<section class:list={['grille', { 'grille--plein-ecran': pleinEcran }]} aria-label="Produits">
   {produits.map((p, i) => (
     <a href={`/produits/${p.id}`} class="grille__produit" data-apparition>
       <div class="grille__image">
@@ -44,6 +45,19 @@ const produits = (await getCollection('produits', (p) =>
     display: block; padding: 4px 0 12px; text-align: center;
     font-size: var(--taille-petit); text-transform: uppercase; letter-spacing: var(--espacement-lettres);
     opacity: 0; transition: opacity 0.3s;
+  }
+
+  /* Plein écran : sur écran horizontal, chaque produit occupe toute la hauteur visible sous l'en-tête.
+     Sur écran vertical (mobile, tablette tenue droite), les produits restent côte à côte, centrés dans l'écran. */
+  .grille--plein-ecran {
+    --ecart: 0px; padding-top: 0; align-content: center; align-items: center;
+    min-height: calc(100svh - var(--hauteur-entete-reelle, 50px));
+  }
+  .grille--plein-ecran .grille__image img { padding: 4%; }
+  @media (orientation: landscape) and (min-width: 700px) {
+    .grille--plein-ecran .grille__image { aspect-ratio: auto; height: calc(100svh - var(--hauteur-entete-reelle, 50px)); }
+    .grille--plein-ecran .grille__image img { padding: 2vh 2vw; }
+    .grille--plein-ecran .grille__nom { margin-top: -36px; position: relative; }
   }
   @media (hover: hover) {
     .grille__produit:hover .grille__image-survol { opacity: 1; }

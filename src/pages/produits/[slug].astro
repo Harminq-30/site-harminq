@@ -45,7 +45,7 @@ const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !=
   {autres > 0 && (
     <section class="fiche__autres">
       <h2 class="fiche__autres-titre">Voir aussi</h2>
-      <GrilleProduits exclure={produit.id} />
+      <GrilleProduits exclure={produit.id} pleinEcran={false} />
     </section>
   )}
 </Base>
