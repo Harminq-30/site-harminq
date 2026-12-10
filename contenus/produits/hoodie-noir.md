@@ -1,0 +1,19 @@
+---
+# Nom affiché sur le site (provisoire, à confirmer)
+nom: "Hoodie noir délavé"
+categorie: Hauts
+ordre: 2
+# Photos détourées sur fond blanc : la 1re s'affiche dans la grille, la 2e au survol
+photos:
+  - /images/produits/hoodie-noir-face.jpg
+  - /images/produits/hoodie-noir-dos.jpg
+# Photos portées : affichées en premier sur la fiche produit
+photosPortees:
+  - /images/produits/hoodie-noir-porte-face.jpg
+  - /images/produits/hoodie-noir-porte-dos.jpg
+# Détails affichés en liste sur la fiche (laisser vide pour ne rien afficher)
+details:
+  - "Molleton noir délavé, coupe ample"
+  - "Impression HARMINQ et emblème sur la poitrine"
+  - "Effet troué au dos"
+---
