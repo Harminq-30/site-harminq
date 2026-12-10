@@ -1,7 +1,7 @@
 {
   "nomMarque": "HARMINQ",
   "slogan": "Vêtements pensés à Paris",
-  "logo": "/images/logo/logo-provisoire.svg",
+  "logo": "/images/logo/logo-harminq.svg",
   "filigrane": "/images/logo/filigrane-provisoire.svg",
   "menuGauche": [
     { "libelle": "Collections", "lien": "/collections" },

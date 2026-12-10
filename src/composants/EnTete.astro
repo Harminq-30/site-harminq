@@ -18,7 +18,7 @@ const tousLesLiens = [...reglages.menuGauche, ...reglages.menuDroite];
       ))}
     </nav>
     <a href="/" class="entete__logo" aria-label={`${reglages.nomMarque}, accueil`}>
-      <img src={reglages.logo} alt={reglages.nomMarque} width="300" height="36" />
+      <img src={reglages.logo} alt={reglages.nomMarque} width="1178" height="957" />
     </a>
     <nav class="entete__menu entete__menu--droite" aria-label="Menu secondaire">
       {reglages.menuDroite.map((l) => (
@@ -60,7 +60,7 @@ const tousLesLiens = [...reglages.menuGauche, ...reglages.menuDroite];
     padding: 4px var(--marge) 8px;
   }
   .entete__logo { grid-column: 2; display: block; }
-  .entete__logo img { height: 20px; width: auto; display: block; }
+  .entete__logo img { height: 30px; width: auto; display: block; }
   .entete__menu { display: none; gap: 18px; }
   .entete__menu--droite { justify-content: flex-end; }
   .entete__menu a { transition: opacity 0.25s; }
@@ -69,7 +69,7 @@ const tousLesLiens = [...reglages.menuGauche, ...reglages.menuDroite];
 
   @media (min-width: 900px) {
     .entete__barre { padding-inline: calc(var(--marge) / 2); }
-    .entete__logo img { height: 30px; }
+    .entete__logo img { height: 42px; }
     .entete__menu { display: flex; }
     .entete__menu--gauche { grid-column: 1; grid-row: 1; }
     .entete__menu--droite { grid-column: 3; grid-row: 1; }
