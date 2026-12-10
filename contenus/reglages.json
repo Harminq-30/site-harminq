@@ -1,0 +1,20 @@
+{
+  "nomMarque": "HARMINQ",
+  "slogan": "Vêtements pensés à Paris",
+  "logo": "/images/logo/logo-provisoire.svg",
+  "filigrane": "/images/logo/filigrane-provisoire.svg",
+  "menuGauche": [
+    { "libelle": "Collections", "lien": "/collections" },
+    { "libelle": "Produits", "lien": "/produits" }
+  ],
+  "menuDroite": [
+    { "libelle": "Univers", "lien": "/univers" },
+    { "libelle": "Contact", "lien": "/contact" }
+  ],
+  "reseaux": [
+    { "libelle": "Instagram", "lien": "https://instagram.com/" },
+    { "libelle": "TikTok", "lien": "https://tiktok.com/" }
+  ],
+  "email": "contact@harminq.com",
+  "mentionsLegales": "/mentions-legales"
+}

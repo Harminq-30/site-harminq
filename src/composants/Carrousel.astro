@@ -1,0 +1,64 @@
+---
+// Carrousel réutilisable : titre à gauche, compteur et flèches à droite.
+// Glisse au doigt sur mobile, à la souris ou avec les flèches sur ordinateur.
+// "taille" règle la largeur des éléments : "produit" (cartes) ou "photo" (grandes images).
+interface Props {
+  titre?: string;
+  sousTitre?: string;
+  taille?: 'produit' | 'photo';
+  etiquette: string;
+}
+const { titre, sousTitre, taille = 'produit', etiquette } = Astro.props;
+---
+<div class:list={['carrousel', `carrousel--${taille}`]} data-carrousel role="region" aria-roledescription="carrousel" aria-label={etiquette}>
+  <div class="carrousel__tete conteneur">
+    <div>
+      {titre && <h2 class="titre-section" data-apparition>{titre}</h2>}
+      {sousTitre && <p class="carrousel__sous-titre majuscules" data-apparition>{sousTitre}</p>}
+    </div>
+    <div class="carrousel__commandes majuscules">
+      <span class="carrousel__compteur" data-carrousel-compteur aria-live="polite"></span>
+      <button type="button" class="carrousel__fleche" data-carrousel-prec aria-label="Précédent">&lt;</button>
+      <button type="button" class="carrousel__fleche" data-carrousel-suiv aria-label="Suivant">&gt;</button>
+    </div>
+  </div>
+  <div class="carrousel__fenetre" data-carrousel-fenetre>
+    <div class="carrousel__piste">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<style>
+  .carrousel__tete {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    margin-bottom: 24px;
+  }
+  .carrousel__sous-titre { color: var(--texte-discret); margin: 10px 0 0; }
+  .carrousel__commandes[hidden] { display: none; }
+  .carrousel__commandes { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .carrousel__compteur { color: var(--texte-discret); margin-right: 12px; font-variant-numeric: tabular-nums; }
+  .carrousel__fleche {
+    width: 40px; height: 40px; display: grid; place-items: center;
+    font-size: 18px; transition: color 0.3s, opacity 0.3s;
+  }
+  .carrousel__fleche:hover { color: var(--accent); }
+  .carrousel__fleche:disabled { opacity: 0.25; cursor: default; color: inherit; }
+
+  .carrousel__fenetre { overflow: hidden; padding-inline: var(--marge); cursor: grab; }
+  .carrousel__fenetre:active { cursor: grabbing; }
+  .carrousel__piste { display: flex; gap: 12px; touch-action: pan-y pinch-zoom; }
+  .carrousel__piste > :global(*) { flex: 0 0 var(--largeur-element); min-width: 0; }
+
+  .carrousel--produit { --largeur-element: 72%; }
+  .carrousel--photo { --largeur-element: 82%; }
+  @media (min-width: 600px) {
+    .carrousel--produit { --largeur-element: calc((100% - 12px) / 2.3); }
+    .carrousel--photo { --largeur-element: calc((100% - 12px) / 1.6); }
+  }
+  @media (min-width: 1000px) {
+    .carrousel__piste { gap: 16px; }
+    .carrousel--produit { --largeur-element: calc((100% - 48px) / 4); }
+    .carrousel--photo { --largeur-element: calc((100% - 32px) / 2.6); }
+  }
+</style>

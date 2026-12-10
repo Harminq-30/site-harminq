@@ -1,0 +1,68 @@
+---
+// Gabarit commun à toutes les pages : en-tête, contenu, pied de page.
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import theme from '../../contenus/theme.json';
+import reglages from '../../contenus/reglages.json';
+import EnTete from '../composants/EnTete.astro';
+import PiedDePage from '../composants/PiedDePage.astro';
+
+interface Props {
+  titre?: string;
+  description?: string;
+  enteteTransparent?: boolean;
+}
+const { titre, description = reglages.slogan, enteteTransparent = false } = Astro.props;
+const titreComplet = titre ? `${titre} · ${reglages.nomMarque}` : reglages.nomMarque;
+
+// Transforme theme.json en variables CSS utilisées partout dans le site
+const c = theme.couleurs;
+const t = theme.tailles;
+const variables = [
+  `--fond:${c.fond}`, `--texte:${c.texte}`, `--texte-discret:${c.texteDiscret}`,
+  `--accent:${c.accent}`, `--bordure:${c.bordure}`,
+  `--taille-texte:${t.texte}`, `--taille-petit:${t.petit}`,
+  `--taille-titre-section:${t.titreSection}`, `--taille-titre-geant:${t.titreGeant}`,
+  `--arrondi:${theme.arrondi}`,
+].join(';');
+---
+<!doctype html>
+<html lang="fr" style={variables}
+  data-defilement-fluide={String(theme.animations.defilementFluide)}
+  data-apparitions={String(theme.animations.apparitions)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={c.fond} />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--police-titres" preload />
+    <Font cssVariable="--police-texte" preload />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (document.documentElement.dataset.apparitions === 'true' &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-animations');
+      }
+    </script>
+  </head>
+  <body>
+    <a class="aller-au-contenu" href="#contenu">Aller au contenu</a>
+    <EnTete transparent={enteteTransparent} />
+    <main id="contenu" class:list={[{ "sous-entete": !enteteTransparent }]}>
+      <slot />
+    </main>
+    <PiedDePage />
+    <script>
+      import '../scripts/animations';
+      import '../scripts/carrousels';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .sous-entete { padding-top: var(--hauteur-entete); }
+</style>

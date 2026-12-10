@@ -1,0 +1,59 @@
+---
+// Section d'ouverture : grande image plein écran, nom de la marque en très grand.
+import LienFleche from '../composants/LienFleche.astro';
+
+interface Props {
+  image: string;
+  imageMobile?: string;
+  surtitre?: string;
+  titre: string;
+  lien?: { libelle: string; url: string };
+}
+const { image, imageMobile, surtitre, titre, lien } = Astro.props;
+---
+<section class="ouverture" data-ouverture>
+  <div class="ouverture__media" data-ouverture-media>
+    <picture>
+      {imageMobile && <source media="(max-width: 699px)" srcset={imageMobile} />}
+      <img src={image} alt="" fetchpriority="high" width="2400" height="1350" />
+    </picture>
+  </div>
+  <div class="ouverture__voile"></div>
+  <div class="ouverture__contenu conteneur">
+    {surtitre && <p class="ouverture__surtitre majuscules" data-ouverture-texte>{surtitre}</p>}
+    <h1 class="ouverture__titre" data-ouverture-titre>
+      {titre.split('').map((lettre) => <span class="ouverture__lettre">{lettre}</span>)}
+    </h1>
+    {lien && <div data-ouverture-texte><LienFleche href={lien.url}>{lien.libelle}</LienFleche></div>}
+  </div>
+  <span class="ouverture__defiler majuscules" aria-hidden="true">Défiler</span>
+</section>
+
+<style>
+  .ouverture {
+    position: relative; height: 100svh; min-height: 560px;
+    display: flex; align-items: flex-end; overflow: hidden;
+  }
+  .ouverture__media { position: absolute; inset: 0; }
+  .ouverture__media picture, .ouverture__media img { width: 100%; height: 100%; object-fit: cover; }
+  .ouverture__voile {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, color-mix(in srgb, var(--fond) 80%, transparent), transparent 55%);
+  }
+  .ouverture__contenu {
+    position: relative; padding-bottom: 56px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+  }
+  .ouverture__surtitre { margin: 0; }
+  .ouverture__titre {
+    margin: 0; font-family: var(--police-titres), sans-serif; font-weight: 800;
+    font-size: var(--taille-titre-geant); line-height: 0.82; letter-spacing: -0.03em;
+    display: flex; overflow: hidden;
+  }
+  .ouverture__lettre { display: inline-block; }
+  .ouverture__defiler {
+    position: absolute; right: var(--marge); bottom: 56px; color: var(--texte-discret);
+    writing-mode: vertical-rl;
+  }
+  @media (max-width: 699px) { .ouverture__defiler { display: none; } }
+</style>

@@ -1,0 +1,31 @@
+---
+// Une phrase forte sur la marque, avec le logo en filigrane derrière.
+import reglages from '../../contenus/reglages.json';
+import LienFleche from '../composants/LienFleche.astro';
+interface Props { texte: string; lien?: { libelle: string; url: string } }
+const { texte, lien } = Astro.props;
+---
+<section class="manifeste section">
+  <img class="manifeste__filigrane" src={reglages.filigrane} alt="" aria-hidden="true" data-parallaxe />
+  <div class="conteneur manifeste__contenu">
+    <p class="manifeste__texte" data-apparition>{texte}</p>
+    {lien && <div data-apparition><LienFleche href={lien.url}>{lien.libelle}</LienFleche></div>}
+  </div>
+</section>
+
+<style>
+  .manifeste { position: relative; overflow: hidden; padding-block: var(--espace-section); }
+  .manifeste__filigrane {
+    position: absolute; left: 50%; top: 50%; width: min(1100px, 120vw);
+    transform: translate(-50%, -50%); opacity: 0.07; pointer-events: none;
+  }
+  .manifeste__contenu {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 40px;
+    text-align: center;
+  }
+  .manifeste__texte {
+    margin: 0; max-width: 22ch;
+    font-family: var(--police-titres), sans-serif; font-weight: 600;
+    font-size: clamp(26px, 4vw, 54px); line-height: 1.1; text-transform: uppercase;
+  }
+</style>

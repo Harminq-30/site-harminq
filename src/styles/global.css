@@ -1,0 +1,93 @@
+/*
+  Style général du site.
+  Les couleurs, polices et tailles viennent de contenus/theme.json :
+  ne les change pas ici, change-les dans ce fichier-là.
+*/
+
+@view-transition { navigation: auto; } /* fondu entre les pages */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--fond);
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte), sans-serif;
+  font-size: var(--taille-texte);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* Marges et largeur communes à toutes les sections */
+.conteneur {
+  width: 100%;
+  padding-inline: var(--marge);
+  margin-inline: auto;
+  max-width: 1680px;
+}
+
+:root {
+  --marge: 16px;
+  --hauteur-entete: 56px;
+  --espace-section: 96px;
+  --duree: 0.6s;
+  --courbe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 768px) {
+  :root { --marge: 32px; --hauteur-entete: 64px; --espace-section: 128px; }
+}
+@media (min-width: 1200px) {
+  :root { --marge: 48px; --espace-section: 160px; }
+}
+
+/* Petits textes en majuscules (menus, libellés) */
+.majuscules {
+  font-family: var(--police-titres), sans-serif;
+  font-size: var(--taille-petit);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.titre-section {
+  font-family: var(--police-titres), sans-serif;
+  font-size: var(--taille-titre-section);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.section { padding-block: calc(var(--espace-section) / 2); }
+
+/* Accessibilité : lien d'évitement et focus visible */
+.aller-au-contenu {
+  position: absolute; left: -9999px; top: 8px; z-index: 100;
+  background: var(--texte); color: var(--fond); padding: 8px 12px;
+}
+.aller-au-contenu:focus { left: 8px; }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+/* État initial des éléments animés à l'apparition (seulement si le JavaScript tourne) */
+.js-animations [data-apparition] { opacity: 0; transform: translateY(24px); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .js-animations [data-apparition] { opacity: 1; transform: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+/* Lenis (défilement fluide) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }

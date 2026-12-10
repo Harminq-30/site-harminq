@@ -1,0 +1,28 @@
+---
+// Met en avant une collection : son nom, sa saison et ses photos en carrousel.
+import { getEntry } from 'astro:content';
+import Carrousel from '../composants/Carrousel.astro';
+import LienFleche from '../composants/LienFleche.astro';
+
+interface Props { collection: string; lien?: { libelle: string; url: string } }
+const { collection, lien } = Astro.props;
+const fiche = await getEntry('collections', collection);
+if (!fiche) throw new Error(`Collection "${collection}" introuvable dans contenus/collections/`);
+const { nom, saison, photos } = fiche.data;
+---
+<section class="section">
+  <Carrousel titre={nom} sousTitre={saison} taille="photo" etiquette={`Photos de la collection ${nom}`}>
+    {photos.map((photo, i) => (
+      <figure class="photo-collection">
+        <img src={photo} alt={`${nom}, photo ${i + 1}`} loading="lazy" width="1200" height="1600" />
+      </figure>
+    ))}
+  </Carrousel>
+  {lien && <div class="conteneur suite" data-apparition><LienFleche href={lien.url}>{lien.libelle}</LienFleche></div>}
+</section>
+
+<style>
+  .photo-collection { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; }
+  .photo-collection img { width: 100%; height: 100%; object-fit: cover; }
+  .suite { margin-top: 32px; }
+</style>

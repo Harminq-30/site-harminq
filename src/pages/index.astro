@@ -1,0 +1,26 @@
+---
+// Page d'accueil. Son contenu et l'ordre des sections viennent de contenus/pages/accueil.json.
+import Base from '../layouts/Base.astro';
+import accueil from '../../contenus/pages/accueil.json';
+import Ouverture from '../sections/Ouverture.astro';
+import CollectionVedette from '../sections/CollectionVedette.astro';
+import Manifeste from '../sections/Manifeste.astro';
+import RangeesProduits from '../sections/RangeesProduits.astro';
+
+// Associe chaque "type" de accueil.json à sa section
+const sectionsDisponibles: Record<string, any> = {
+  ouverture: Ouverture,
+  collectionVedette: CollectionVedette,
+  manifeste: Manifeste,
+  rangeesProduits: RangeesProduits,
+};
+const premiereEstOuverture = accueil.sections[0]?.type === 'ouverture';
+---
+<Base description={accueil.description} enteteTransparent={premiereEstOuverture}>
+  {accueil.sections.map((s) => {
+    const Section = sectionsDisponibles[s.type];
+    if (!Section) throw new Error(`Type de section inconnu dans accueil.json : "${s.type}"`);
+    const { type, ...reglagesSection } = s;
+    return <Section {...reglagesSection} />;
+  })}
+</Base>

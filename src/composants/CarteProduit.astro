@@ -1,0 +1,52 @@
+---
+// Carte d'un produit : photo (la 2e photo apparaît au survol), nom, lien "Découvrir".
+// Aucun prix ni bouton d'achat : site vitrine uniquement.
+interface Props {
+  slug: string;
+  nom: string;
+  photos: string[];
+  categorie?: string;
+}
+const { slug, nom, photos, categorie } = Astro.props;
+const lien = `/produits/${slug}`;
+---
+<article class="carte">
+  <a href={lien} class="carte__lien" aria-label={`Découvrir ${nom}`}>
+    <div class="carte__image">
+      <img src={photos[0]} alt={nom} loading="lazy" width="1000" height="1250" />
+      {photos[1] && <img class="carte__image-survol" src={photos[1]} alt="" loading="lazy" width="1000" height="1250" />}
+    </div>
+    <div class="carte__infos majuscules">
+      <h3 class="carte__nom">{nom}</h3>
+      {categorie && <span class="carte__categorie">{categorie}</span>}
+    </div>
+    <span class="carte__decouvrir majuscules">Découvrir <span aria-hidden="true">→</span></span>
+  </a>
+</article>
+
+<style>
+  .carte { height: 100%; }
+  .carte__lien {
+    display: flex; flex-direction: column; height: 100%;
+    border: 1px solid var(--bordure); border-radius: var(--arrondi);
+    padding: 12px; transition: border-color 0.4s var(--courbe);
+  }
+  .carte__lien:hover { border-color: var(--texte); }
+  .carte__image { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+  .carte__image img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: transform 1s var(--courbe), opacity 0.6s var(--courbe);
+  }
+  .carte__image-survol { opacity: 0; }
+  @media (hover: hover) {
+    .carte__lien:hover .carte__image img { transform: scale(1.04); }
+    .carte__lien:hover .carte__image-survol { opacity: 1; }
+  }
+  .carte__infos { display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; }
+  .carte__nom { font: inherit; margin: 0; }
+  .carte__categorie { color: var(--texte-discret); }
+  .carte__decouvrir {
+    margin-top: 12px; width: fit-content; color: var(--accent);
+    border: 1px solid currentColor; padding: 6px 10px; border-radius: var(--arrondi);
+  }
+</style>

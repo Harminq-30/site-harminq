@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1350" width="2400" height="1350">
+<defs><radialGradient id="g" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="hsl(30,6%,24%)"/><stop offset="1" stop-color="hsl(30,6%,8%)"/></radialGradient></defs>
+<rect width="2400" height="1350" fill="url(#g)"/>
+<rect x="96.0" y="54.0" width="2208.0" height="1242.0" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+<text x="50%" y="50%" fill="#F1EFEA" fill-opacity="0.55" font-family="Helvetica, Arial, sans-serif" font-size="67.2" letter-spacing="9.6" text-anchor="middle">IMAGE D’OUVERTURE</text>
+<text x="50%" y="783.0" fill="#F1EFEA" fill-opacity="0.3" font-family="Helvetica, Arial, sans-serif" font-size="43.199999999999996" letter-spacing="7.2" text-anchor="middle">PROVISOIRE · 2400 × 1350</text>
+</svg>

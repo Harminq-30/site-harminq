@@ -1,0 +1,25 @@
+{
+  "couleurs": {
+    "fond": "#0B0B0B",
+    "texte": "#F1EFEA",
+    "texteDiscret": "#8C8A85",
+    "accent": "#E4FF3A",
+    "bordure": "#3A3A38"
+  },
+  "typographies": {
+    "titres": "Archivo",
+    "texte": "Inter",
+    "_aide": "Noms de polices Google Fonts (fonts.google.com). Elles sont téléchargées et hébergées avec le site."
+  },
+  "tailles": {
+    "texte": "15px",
+    "petit": "12px",
+    "titreSection": "clamp(28px, 4vw, 56px)",
+    "titreGeant": "clamp(56px, 14vw, 220px)"
+  },
+  "arrondi": "0px",
+  "animations": {
+    "defilementFluide": true,
+    "apparitions": true
+  }
+}

@@ -1,0 +1,20 @@
+---
+// Lien texte avec une flèche qui glisse au survol. Réutilisé dans toutes les sections.
+interface Props { href: string; class?: string }
+const { href, class: classe } = Astro.props;
+---
+<a href={href} class:list={['lien-fleche majuscules', classe]}>
+  <span><slot /></span>
+  <span class="lien-fleche__fleche" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .lien-fleche {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 18px; border: 1px solid var(--bordure); border-radius: var(--arrondi);
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .lien-fleche__fleche { transition: transform 0.45s var(--courbe); }
+  .lien-fleche:hover { border-color: var(--accent); color: var(--accent); }
+  .lien-fleche:hover .lien-fleche__fleche { transform: translateX(6px); }
+</style>

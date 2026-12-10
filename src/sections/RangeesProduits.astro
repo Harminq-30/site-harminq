@@ -1,0 +1,31 @@
+---
+// Une rangée de produits par catégorie, chacune avec ses flèches (comme les références).
+import { getCollection } from 'astro:content';
+import Carrousel from '../composants/Carrousel.astro';
+import CarteProduit from '../composants/CarteProduit.astro';
+import LienFleche from '../composants/LienFleche.astro';
+
+interface Props { titre?: string; categories: string[]; lien?: { libelle: string; url: string } }
+const { titre, categories, lien } = Astro.props;
+const produits = (await getCollection('produits', (p) => !p.data.masque))
+  .sort((a, b) => a.data.ordre - b.data.ordre);
+const rangees = categories
+  .map((cat) => ({ cat, items: produits.filter((p) => p.data.categorie === cat) }))
+  .filter((r) => r.items.length > 0);
+---
+<section class="section rangees">
+  {titre && <p class="conteneur rangees__titre majuscules" data-apparition>{titre}</p>}
+  {rangees.map(({ cat, items }) => (
+    <div class="rangees__rangee">
+      <Carrousel titre={cat} taille="produit" etiquette={`Produits : ${cat}`}>
+        {items.map((p) => <CarteProduit slug={p.id} nom={p.data.nom} photos={p.data.photos} />)}
+      </Carrousel>
+    </div>
+  ))}
+  {lien && <div class="conteneur" data-apparition><LienFleche href={lien.url}>{lien.libelle}</LienFleche></div>}
+</section>
+
+<style>
+  .rangees__titre { color: var(--texte-discret); margin: 0 0 24px; }
+  .rangees__rangee { margin-bottom: 64px; }
+</style>

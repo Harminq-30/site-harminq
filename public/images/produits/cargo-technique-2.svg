@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250">
+<defs><radialGradient id="g" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="hsl(200,6%,24%)"/><stop offset="1" stop-color="hsl(200,6%,8%)"/></radialGradient></defs>
+<rect width="1000" height="1250" fill="url(#g)"/>
+<rect x="40.0" y="50.0" width="920.0" height="1150.0" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+<text x="50%" y="50%" fill="#F1EFEA" fill-opacity="0.55" font-family="Helvetica, Arial, sans-serif" font-size="35.0" letter-spacing="5.0" text-anchor="middle">CARGO TECHNIQUE</text>
+<text x="50%" y="681.25" fill="#F1EFEA" fill-opacity="0.3" font-family="Helvetica, Arial, sans-serif" font-size="22.5" letter-spacing="3.75" text-anchor="middle">PHOTO DOS · PROVISOIRE</text>
+</svg>
