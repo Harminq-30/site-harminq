@@ -9,29 +9,30 @@ const { transparent = false } = Astro.props;
 const chemin = Astro.url.pathname;
 const actif = (lien: string) => chemin === lien || chemin.startsWith(lien + '/');
 const tousLesLiens = [...reglages.menuGauche, ...reglages.menuDroite];
+const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouton Menu sur mobile
 ---
 <header class="entete" data-entete data-transparent={transparent ? 'true' : 'false'}>
   <div class="entete__barre">
-    <nav class="entete__menu entete__menu--gauche" aria-label="Menu principal">
+    {avecMenu && <nav class="entete__menu entete__menu--gauche" aria-label="Menu principal">
       {reglages.menuGauche.map((l) => (
         <a href={l.lien} class:list={{ actif: actif(l.lien) }}>{l.libelle}</a>
       ))}
-    </nav>
+    </nav>}
     <a href="/" class="entete__logo" aria-label={`${reglages.nomMarque}, accueil`}>
       <img src={reglages.logo} alt={reglages.nomMarque} width="1178" height="957" />
     </a>
-    <nav class="entete__menu entete__menu--droite" aria-label="Menu secondaire">
+    {avecMenu && <nav class="entete__menu entete__menu--droite" aria-label="Menu secondaire">
       {reglages.menuDroite.map((l) => (
         <a href={l.lien} class:list={{ actif: actif(l.lien) }}>{l.libelle}</a>
       ))}
-    </nav>
-    <button class="entete__bouton" type="button" data-menu-ouvrir
+    </nav>}
+    {avecMenu && <button class="entete__bouton" type="button" data-menu-ouvrir
       aria-expanded="false" aria-controls="menu-mobile">
       <span data-menu-libelle>MENU</span>
-    </button>
+    </button>}
   </div>
 
-  <div class="menu-mobile" id="menu-mobile" data-menu-mobile hidden>
+  {avecMenu && <div class="menu-mobile" id="menu-mobile" data-menu-mobile hidden>
     <nav class="menu-mobile__liens" aria-label="Menu mobile">
       {tousLesLiens.map((l, i) => (
         <a href={l.lien} style={`--i:${i}`}>{l.libelle}</a>
@@ -40,7 +41,7 @@ const tousLesLiens = [...reglages.menuGauche, ...reglages.menuDroite];
     <div class="menu-mobile__bas">
       {reglages.reseaux.map((r) => <a href={r.lien} target="_blank" rel="noopener">{r.libelle}</a>)}
     </div>
-  </div>
+  </div>}
 </header>
 
 <style>

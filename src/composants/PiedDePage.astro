@@ -1,17 +1,19 @@
 ---
-// Pied de page minimal : réseaux, contact, mentions légales, copyright.
+// Pied de page minimal : « Contact » ouvre un e-mail vers l'adresse de reglages.json, puis les réseaux, mentions légales si renseignées, copyright.
+// Tout se règle dans contenus/reglages.json.
 import reglages from '../../contenus/reglages.json';
 const annee = new Date().getFullYear();
 ---
 <footer class="pied">
   <div class="pied__liens">
+    {reglages.email
+      ? <a href={`mailto:${reglages.email}`} title={reglages.email}>Contact</a>
+      : <span class="pied__libelle">Contact</span>}
     {reglages.reseaux.map((r) => <a href={r.lien} target="_blank" rel="noopener">{r.libelle}</a>)}
-    <a href={`mailto:${reglages.email}`}>Contact</a>
-    <a href={reglages.mentionsLegales}>Mentions légales</a>
+    {reglages.mentionsLegales && <a href={reglages.mentionsLegales}>Mentions légales</a>}
   </div>
   <p class="pied__copyright">© {annee} {reglages.nomMarque}</p>
 </footer>
-
 <style>
   .pied {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;
@@ -22,5 +24,6 @@ const annee = new Date().getFullYear();
   .pied__liens { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .pied__liens a { transition: opacity 0.25s; }
   .pied__liens a:hover { opacity: 0.45; }
+  .pied__libelle { color: var(--texte-discret); }
   .pied__copyright { margin: 0; color: var(--texte-discret); }
 </style>
