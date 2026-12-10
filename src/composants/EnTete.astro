@@ -1,5 +1,5 @@
 ---
-// En-tête : logo centré en haut, menu texte à gauche et à droite en dessous.
+// En-tête : logo centré, menu texte à gauche et à droite, le tout collé en haut du site.
 // Sur mobile : logo + bouton "Menu" qui ouvre un menu plein écran.
 // Les liens se modifient dans contenus/reglages.json.
 import reglages from '../../contenus/reglages.json';
@@ -11,26 +11,24 @@ const actif = (lien: string) => chemin === lien || chemin.startsWith(lien + '/')
 const tousLesLiens = [...reglages.menuGauche, ...reglages.menuDroite];
 ---
 <header class="entete" data-entete data-transparent={transparent ? 'true' : 'false'}>
-  <div class="entete__logo-ligne">
-    <a href="/" class="entete__logo" aria-label={`${reglages.nomMarque}, accueil`}>
-      <img src={reglages.logo} alt={reglages.nomMarque} width="300" height="48" />
-    </a>
-    <button class="entete__bouton" type="button" data-menu-ouvrir
-      aria-expanded="false" aria-controls="menu-mobile">
-      <span data-menu-libelle>MENU</span>
-    </button>
-  </div>
-  <div class="entete__menus">
-    <nav class="entete__menu" aria-label="Menu principal">
+  <div class="entete__barre">
+    <nav class="entete__menu entete__menu--gauche" aria-label="Menu principal">
       {reglages.menuGauche.map((l) => (
         <a href={l.lien} class:list={{ actif: actif(l.lien) }}>{l.libelle}</a>
       ))}
     </nav>
-    <nav class="entete__menu" aria-label="Menu secondaire">
+    <a href="/" class="entete__logo" aria-label={`${reglages.nomMarque}, accueil`}>
+      <img src={reglages.logo} alt={reglages.nomMarque} width="300" height="36" />
+    </a>
+    <nav class="entete__menu entete__menu--droite" aria-label="Menu secondaire">
       {reglages.menuDroite.map((l) => (
         <a href={l.lien} class:list={{ actif: actif(l.lien) }}>{l.libelle}</a>
       ))}
     </nav>
+    <button class="entete__bouton" type="button" data-menu-ouvrir
+      aria-expanded="false" aria-controls="menu-mobile">
+      <span data-menu-libelle>MENU</span>
+    </button>
   </div>
 
   <div class="menu-mobile" id="menu-mobile" data-menu-mobile hidden>
@@ -56,23 +54,26 @@ const tousLesLiens = [...reglages.menuGauche, ...reglages.menuDroite];
   }
   .entete.est-cache { transform: translateY(-100%); }
 
-  .entete__logo-ligne {
-    position: relative; display: flex; justify-content: center; align-items: center;
-    padding: 14px var(--marge) 10px;
+  /* Logo et menus collés en haut du site, sur une seule ligne */
+  .entete__barre {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: start;
+    padding: 4px var(--marge) 8px;
   }
-  .entete__logo img { height: 26px; width: auto; }
-  .entete__bouton { position: absolute; right: var(--marge); top: 50%; transform: translateY(-50%); padding: 10px 0; font-size: inherit; letter-spacing: inherit; }
-
-  .entete__menus { display: none; justify-content: space-between; padding: 4px calc(var(--marge) / 2) 14px; }
-  .entete__menu { display: flex; gap: 18px; }
+  .entete__logo { grid-column: 2; display: block; }
+  .entete__logo img { height: 20px; width: auto; display: block; }
+  .entete__menu { display: none; gap: 18px; }
+  .entete__menu--droite { justify-content: flex-end; }
   .entete__menu a { transition: opacity 0.25s; }
   .entete__menu a:hover, .entete__menu a.actif { opacity: 0.45; }
+  .entete__bouton { grid-column: 3; justify-self: end; padding: 0; font-size: inherit; letter-spacing: inherit; }
 
   @media (min-width: 900px) {
-    .entete__logo-ligne { padding-top: 18px; }
-    .entete__logo img { height: 40px; }
+    .entete__barre { padding-inline: calc(var(--marge) / 2); }
+    .entete__logo img { height: 30px; }
+    .entete__menu { display: flex; }
+    .entete__menu--gauche { grid-column: 1; grid-row: 1; }
+    .entete__menu--droite { grid-column: 3; grid-row: 1; }
     .entete__bouton { display: none; }
-    .entete__menus { display: flex; }
   }
 
   /* Menu mobile plein écran */
