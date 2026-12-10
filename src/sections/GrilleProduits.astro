@@ -39,7 +39,7 @@ const produits = (await getCollection('produits', (p) =>
 
   .grille__produit { display: block; }
   .grille__image { position: relative; aspect-ratio: 1 / 1; }
-  .grille__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: opacity 0.4s var(--courbe); }
+  .grille__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--fond); }
   .grille__image-survol { opacity: 0; }
   .grille__nom {
     display: block; padding: 4px 0 12px; text-align: center;
@@ -60,7 +60,9 @@ const produits = (await getCollection('produits', (p) =>
     .grille--plein-ecran .grille__nom { margin-top: -36px; position: relative; }
   }
   @media (hover: hover) {
-    .grille__produit:hover .grille__image-survol { opacity: 1; }
+    /* Au survol : la face disparaît complètement, seul le dos est visible (aucune superposition) */
+    .grille__produit:has(.grille__image-survol):hover .grille__image img:first-child { opacity: 0; }
+    .grille__produit:hover .grille__image-survol { opacity: 1; transition: opacity 0.3s var(--courbe); }
     .grille__produit:hover .grille__nom { opacity: 1; }
   }
   @media (hover: none) { .grille__nom { opacity: 1; } }
