@@ -1,0 +1,50 @@
+---
+// Grille de produits épurée : photos détourées sur fond blanc, sans cadre ni texte.
+// Le nom apparaît discrètement au survol (ordinateur). Aucun prix, aucun achat.
+// "categories" vide = tous les produits. Nombre de colonnes : contenus/theme.json > grille.
+import { getCollection } from 'astro:content';
+
+interface Props { categories?: string[]; collection?: string }
+const { categories = [], collection } = Astro.props;
+const produits = (await getCollection('produits', (p) =>
+  !p.data.masque &&
+  (categories.length === 0 || categories.includes(p.data.categorie)) &&
+  (!collection || p.data.collection === collection)
+)).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+<section class="grille" aria-label="Produits">
+  {produits.map((p, i) => (
+    <a href={`/produits/${p.id}`} class="grille__produit" data-apparition>
+      <div class="grille__image">
+        <img src={p.data.photos[0]} alt={p.data.nom} width="1000" height="1250"
+          loading={i < 12 ? 'eager' : 'lazy'} />
+        {p.data.photos[1] && <img class="grille__image-survol" src={p.data.photos[1]} alt="" width="1000" height="1250" loading="lazy" />}
+      </div>
+      <span class="grille__nom">{p.data.nom}</span>
+    </a>
+  ))}
+</section>
+
+<style>
+  .grille {
+    display: grid; grid-template-columns: repeat(var(--grille-mobile), 1fr);
+    gap: 8px 8px; padding: 16px var(--marge) 0;
+  }
+  @media (min-width: 700px) { .grille { grid-template-columns: repeat(var(--grille-tablette), 1fr); } }
+  @media (min-width: 1100px) { .grille { grid-template-columns: repeat(var(--grille-ordinateur), 1fr); gap: 0 12px; } }
+
+  .grille__produit { display: block; }
+  .grille__image { position: relative; aspect-ratio: 4 / 5; }
+  .grille__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.4s var(--courbe); }
+  .grille__image-survol { opacity: 0; }
+  .grille__nom {
+    display: block; padding: 4px 0 12px; text-align: center;
+    font-size: var(--taille-petit); text-transform: uppercase; letter-spacing: var(--espacement-lettres);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  @media (hover: hover) {
+    .grille__produit:hover .grille__image-survol { opacity: 1; }
+    .grille__produit:hover .grille__nom { opacity: 1; }
+  }
+  @media (hover: none) { .grille__nom { opacity: 1; } }
+</style>

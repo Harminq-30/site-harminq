@@ -23,6 +23,9 @@ Tout ce qui se voit est dans le dossier `contenus/` et le dossier `public/images
 ### Polices
 Écrire dans `theme.json` le nom exact d'une police de [Google Fonts](https://fonts.google.com). Elle est téléchargée et hébergée avec le site.
 
+### Grille de produits
+Dans `theme.json`, la partie `grille` règle le nombre de produits par ligne (ordinateur, tablette, mobile). L'ordre des produits suit le champ `ordre` de chaque fiche.
+
 ### Animations
 Dans `theme.json`, `"defilementFluide"` et `"apparitions"` peuvent passer à `false`.
 

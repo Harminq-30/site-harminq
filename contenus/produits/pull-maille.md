@@ -2,7 +2,7 @@
 nom: Pull en maille
 categorie: Hauts
 collection: hiver-2027
-ordre: 4
+ordre: 6
 photos:
   - /images/produits/pull-maille-1.svg
   - /images/produits/pull-maille-2.svg

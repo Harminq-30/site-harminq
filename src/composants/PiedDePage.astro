@@ -1,42 +1,26 @@
 ---
-// Pied de page : nom de la marque en grand, réseaux sociaux, contact.
+// Pied de page minimal : réseaux, contact, mentions légales, copyright.
 import reglages from '../../contenus/reglages.json';
 const annee = new Date().getFullYear();
 ---
 <footer class="pied">
-  <div class="conteneur">
-    <div class="pied__haut majuscules">
-      <div class="pied__colonne">
-        <span class="pied__libelle">Suivre</span>
-        {reglages.reseaux.map((r) => <a href={r.lien} target="_blank" rel="noopener">{r.libelle}</a>)}
-      </div>
-      <div class="pied__colonne">
-        <span class="pied__libelle">Contact</span>
-        <a href={`mailto:${reglages.email}`}>{reglages.email}</a>
-      </div>
-      <div class="pied__colonne">
-        <span class="pied__libelle">Informations</span>
-        <a href={reglages.mentionsLegales}>Mentions légales</a>
-      </div>
-    </div>
-    <p class="pied__marque" aria-hidden="true" data-apparition>{reglages.nomMarque}</p>
-    <p class="pied__copyright majuscules">© {annee} {reglages.nomMarque}</p>
+  <div class="pied__liens">
+    {reglages.reseaux.map((r) => <a href={r.lien} target="_blank" rel="noopener">{r.libelle}</a>)}
+    <a href={`mailto:${reglages.email}`}>Contact</a>
+    <a href={reglages.mentionsLegales}>Mentions légales</a>
   </div>
+  <p class="pied__copyright">© {annee} {reglages.nomMarque}</p>
 </footer>
 
 <style>
-  .pied { border-top: 1px solid var(--bordure); padding-top: 48px; margin-top: var(--espace-section); overflow: hidden; }
-  .pied__haut { display: grid; gap: 32px; grid-template-columns: 1fr; }
-  @media (min-width: 768px) { .pied__haut { grid-template-columns: repeat(3, 1fr); } }
-  .pied__colonne { display: flex; flex-direction: column; gap: 6px; }
-  .pied__colonne a { width: fit-content; transition: color 0.3s; }
-  .pied__colonne a:hover { color: var(--accent); }
-  .pied__libelle { color: var(--texte-discret); margin-bottom: 4px; }
-  .pied__marque {
-    margin: 64px 0 0;
-    font-family: var(--police-titres), sans-serif; font-weight: 800;
-    font-size: var(--taille-titre-geant); line-height: 0.8; letter-spacing: -0.03em;
-    text-align: center; white-space: nowrap;
+  .pied {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;
+    padding: 64px var(--marge) 24px;
+    font-family: var(--police-titres), sans-serif;
+    font-size: var(--taille-petit); text-transform: uppercase; letter-spacing: var(--espacement-lettres);
   }
-  .pied__copyright { color: var(--texte-discret); padding-block: 24px; margin: 0; text-align: center; }
+  .pied__liens { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .pied__liens a { transition: opacity 0.25s; }
+  .pied__liens a:hover { opacity: 0.45; }
+  .pied__copyright { margin: 0; color: var(--texte-discret); }
 </style>

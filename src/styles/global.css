@@ -54,7 +54,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .majuscules {
   font-family: var(--police-titres), sans-serif;
   font-size: var(--taille-petit);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--espacement-lettres);
   text-transform: uppercase;
 }
 

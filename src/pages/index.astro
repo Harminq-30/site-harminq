@@ -6,6 +6,7 @@ import Ouverture from '../sections/Ouverture.astro';
 import CollectionVedette from '../sections/CollectionVedette.astro';
 import Manifeste from '../sections/Manifeste.astro';
 import RangeesProduits from '../sections/RangeesProduits.astro';
+import GrilleProduits from '../sections/GrilleProduits.astro';
 
 // Associe chaque "type" de accueil.json à sa section
 const sectionsDisponibles: Record<string, any> = {
@@ -13,6 +14,7 @@ const sectionsDisponibles: Record<string, any> = {
   collectionVedette: CollectionVedette,
   manifeste: Manifeste,
   rangeesProduits: RangeesProduits,
+  grilleProduits: GrilleProduits,
 };
 const premiereEstOuverture = accueil.sections[0]?.type === 'ouverture';
 ---

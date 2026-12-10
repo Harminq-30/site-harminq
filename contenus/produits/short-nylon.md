@@ -2,7 +2,7 @@
 nom: Short nylon
 categorie: Bas
 collection: hiver-2027
-ordre: 7
+ordre: 14
 photos:
   - /images/produits/short-nylon-1.svg
   - /images/produits/short-nylon-2.svg

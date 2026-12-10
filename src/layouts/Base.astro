@@ -23,7 +23,10 @@ const variables = [
   `--accent:${c.accent}`, `--bordure:${c.bordure}`,
   `--taille-texte:${t.texte}`, `--taille-petit:${t.petit}`,
   `--taille-titre-section:${t.titreSection}`, `--taille-titre-geant:${t.titreGeant}`,
-  `--arrondi:${theme.arrondi}`,
+  `--arrondi:${theme.arrondi}`, `--taille-menu:${t.menu}`,
+  `--espacement-lettres:${theme.espacementLettres}`,
+  `--grille-ordinateur:${theme.grille.ordinateur}`, `--grille-tablette:${theme.grille.tablette}`,
+  `--grille-mobile:${theme.grille.mobile}`,
 ].join(';');
 ---
 <!doctype html>
@@ -52,7 +55,7 @@ const variables = [
   <body>
     <a class="aller-au-contenu" href="#contenu">Aller au contenu</a>
     <EnTete transparent={enteteTransparent} />
-    <main id="contenu" class:list={[{ "sous-entete": !enteteTransparent }]}>
+    <main id="contenu">
       <slot />
     </main>
     <PiedDePage />
@@ -64,5 +67,4 @@ const variables = [
 </html>
 
 <style is:global>
-  .sous-entete { padding-top: var(--hauteur-entete); }
 </style>

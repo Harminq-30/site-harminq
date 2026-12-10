@@ -2,7 +2,7 @@
 nom: Casquette
 categorie: Accessoires
 collection: hiver-2027
-ordre: 8
+ordre: 15
 photos:
   - /images/produits/casquette-1.svg
   - /images/produits/casquette-2.svg

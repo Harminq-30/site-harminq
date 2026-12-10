@@ -1,31 +1,11 @@
 {
-  "_aide": "Chaque bloc de 'sections' est une section de la page d'accueil, affichée dans cet ordre. Déplace un bloc pour changer l'ordre, supprime-le pour masquer la section. 'type' indique la brique utilisée.",
+  "_aide": "Chaque bloc de 'sections' est une section de la page d'accueil, affichée dans cet ordre. Déplace un bloc pour changer l'ordre, supprime-le pour masquer la section. Types disponibles : grilleProduits, ouverture, collectionVedette, manifeste, rangeesProduits (voir LISEZMOI.md).",
   "titre": "Accueil",
-  "description": "Harminq, marque de vêtements. Collections, produits et univers de la marque.",
+  "description": "Harminq, marque de vêtements.",
   "sections": [
     {
-      "type": "ouverture",
-      "image": "/images/accueil/ouverture.svg",
-      "imageMobile": "/images/accueil/ouverture-mobile.svg",
-      "surtitre": "Collection Hiver 2027",
-      "titre": "HARMINQ",
-      "lien": { "libelle": "Découvrir la collection", "url": "/collections/hiver-2027" }
-    },
-    {
-      "type": "collectionVedette",
-      "collection": "hiver-2027",
-      "lien": { "libelle": "Voir la collection", "url": "/collections/hiver-2027" }
-    },
-    {
-      "type": "manifeste",
-      "texte": "Harminq dessine des vêtements simples et durables, pensés pour être portés longtemps. Chaque pièce part d'une forme essentielle, travaillée dans le détail.",
-      "lien": { "libelle": "Notre univers", "url": "/univers" }
-    },
-    {
-      "type": "rangeesProduits",
-      "titre": "Produits",
-      "categories": ["Hauts", "Bas", "Accessoires"],
-      "lien": { "libelle": "Tous les produits", "url": "/produits" }
+      "type": "grilleProduits",
+      "categories": []
     }
   ]
 }

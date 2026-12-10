@@ -2,7 +2,7 @@
 nom: Ceinture
 categorie: Accessoires
 collection: hiver-2027
-ordre: 9
+ordre: 17
 photos:
   - /images/produits/ceinture-1.svg
   - /images/produits/ceinture-2.svg

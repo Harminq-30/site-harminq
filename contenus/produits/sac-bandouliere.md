@@ -2,7 +2,7 @@
 nom: Sac bandoulière
 categorie: Accessoires
 collection: hiver-2027
-ordre: 10
+ordre: 18
 photos:
   - /images/produits/sac-bandouliere-1.svg
   - /images/produits/sac-bandouliere-2.svg

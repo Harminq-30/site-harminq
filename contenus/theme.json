@@ -1,19 +1,20 @@
 {
   "couleurs": {
-    "fond": "#0B0B0B",
-    "texte": "#F1EFEA",
-    "texteDiscret": "#8C8A85",
-    "accent": "#E4FF3A",
-    "bordure": "#3A3A38"
+    "fond": "#FFFFFF",
+    "texte": "#000000",
+    "texteDiscret": "#8A8A8A",
+    "accent": "#000000",
+    "bordure": "#E6E6E6"
   },
   "typographies": {
-    "titres": "Archivo",
+    "titres": "Inter",
     "texte": "Inter",
     "_aide": "Noms de polices Google Fonts (fonts.google.com). Elles sont téléchargées et hébergées avec le site."
   },
   "tailles": {
     "texte": "15px",
     "petit": "12px",
+    "menu": "16px",
     "titreSection": "clamp(28px, 4vw, 56px)",
     "titreGeant": "clamp(56px, 14vw, 220px)"
   },
@@ -21,5 +22,12 @@
   "animations": {
     "defilementFluide": true,
     "apparitions": true
+  },
+  "espacementLettres": "0em",
+  "grille": {
+    "_aide": "Nombre de produits par ligne selon l'écran",
+    "ordinateur": 6,
+    "tablette": 3,
+    "mobile": 2
   }
 }

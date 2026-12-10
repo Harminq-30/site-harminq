@@ -2,7 +2,7 @@
 nom: Jogging large
 categorie: Bas
 collection: hiver-2027
-ordre: 5
+ordre: 10
 photos:
   - /images/produits/jogging-large-1.svg
   - /images/produits/jogging-large-2.svg
