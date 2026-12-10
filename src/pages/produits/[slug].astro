@@ -1,7 +1,7 @@
 ---
 // Fiche produit : photos à gauche (détourées puis portées), informations à droite.
 // Sur mobile : les photos défilent de côté avec un compteur, les informations sont dessous.
-// Site vitrine : aucun prix, aucune taille à choisir, aucun bouton d'achat.
+// Site vitrine : prix affiché à titre indicatif, aucune taille à choisir, aucun bouton d'achat.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import GrilleProduits from '../../sections/GrilleProduits.astro';
@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { produit } = Astro.props;
-const { nom, details, photos, photosPortees } = produit.data;
+const { nom, prix, details, photos, photosPortees } = produit.data;
 const toutesLesPhotos = [...photos, ...photosPortees]; // packshots d'abord, puis photos portées
 const description = produit.body?.trim();
 const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !== produit.id)).length;
@@ -31,6 +31,7 @@ const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !=
     <div class="fiche__infos">
       <div class="fiche__infos-colle">
         <h1 class="fiche__nom">{nom}</h1>
+        {prix && <p class="fiche__prix">{prix}</p>}
         {description && <p class="fiche__description">{description}</p>}
         {details.length > 0 && (
           <ul class="fiche__details">
@@ -70,6 +71,7 @@ const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !=
 
   .fiche__infos { padding: 24px var(--marge) 0; }
   .fiche__nom { margin: 0; font-size: var(--taille-menu); font-weight: 500; }
+  .fiche__prix { margin: 6px 0 0; font-size: var(--taille-menu); }
   .fiche__description { margin: 16px 0 0; text-transform: none; max-width: 46ch; }
   .fiche__details { margin: 16px 0 0; padding: 0; list-style: none; font-size: var(--taille-petit); line-height: 1.7; }
   .fiche__details li::before { content: '— '; color: var(--texte-discret); }

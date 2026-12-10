@@ -22,6 +22,7 @@ const produits = defineCollection({
   schema: z.object({
     nom: z.string(),
     categorie: z.string(),
+    prix: z.string().optional(),
     collection: z.string().optional(),
     ordre: z.number().default(99),
     photos: z.array(z.string()).min(1),
