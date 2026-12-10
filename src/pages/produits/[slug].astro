@@ -1,0 +1,109 @@
+---
+// Fiche produit : photos à gauche (portées puis détourées), informations à droite.
+// Sur mobile : les photos défilent de côté avec un compteur, les informations sont dessous.
+// Site vitrine : aucun prix, aucune taille à choisir, aucun bouton d'achat.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GrilleProduits from '../../sections/GrilleProduits.astro';
+
+export async function getStaticPaths() {
+  const produits = await getCollection('produits', (p) => !p.data.masque);
+  return produits.map((p) => ({ params: { slug: p.id }, props: { produit: p } }));
+}
+
+const { produit } = Astro.props;
+const { nom, details, photos, photosPortees } = produit.data;
+const toutesLesPhotos = [...photosPortees, ...photos];
+const description = produit.body?.trim();
+const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !== produit.id)).length;
+---
+<Base titre={nom} description={description || nom}>
+  <article class="fiche">
+    <div class="fiche__galerie" data-galerie>
+      {toutesLesPhotos.map((photo, i) => (
+        <figure class:list={['fiche__photo', { 'fiche__photo--detouree': photos.includes(photo) }]}>
+          <img src={photo} alt={`${nom}, photo ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
+        </figure>
+      ))}
+    </div>
+    <p class="fiche__compteur" data-galerie-compteur aria-hidden="true">1 / {toutesLesPhotos.length}</p>
+
+    <div class="fiche__infos">
+      <div class="fiche__infos-colle">
+        <h1 class="fiche__nom">{nom}</h1>
+        {description && <p class="fiche__description">{description}</p>}
+        {details.length > 0 && (
+          <ul class="fiche__details">
+            {details.map((d) => <li>{d}</li>)}
+          </ul>
+        )}
+        <a href="/" class="fiche__retour">← Retour</a>
+      </div>
+    </div>
+  </article>
+
+  {autres > 0 && (
+    <section class="fiche__autres">
+      <h2 class="fiche__autres-titre">Voir aussi</h2>
+      <GrilleProduits exclure={produit.id} />
+    </section>
+  )}
+</Base>
+
+<style>
+  .fiche {
+    display: grid; grid-template-columns: 1fr;
+    font-family: var(--police-titres), sans-serif; text-transform: uppercase;
+    letter-spacing: var(--espacement-lettres);
+  }
+
+  /* Mobile : défilement horizontal des photos */
+  .fiche__galerie {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .fiche__galerie::-webkit-scrollbar { display: none; }
+  .fiche__photo { flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 4 / 5; background: var(--fond); }
+  .fiche__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .fiche__photo--detouree img { object-fit: contain; padding: 6%; }
+  .fiche__compteur { margin: 8px var(--marge) 0; font-size: var(--taille-petit); color: var(--texte-discret); text-align: center; }
+
+  .fiche__infos { padding: 24px var(--marge) 0; }
+  .fiche__nom { margin: 0; font-size: var(--taille-menu); font-weight: 500; }
+  .fiche__description { margin: 16px 0 0; text-transform: none; max-width: 46ch; }
+  .fiche__details { margin: 16px 0 0; padding: 0; list-style: none; font-size: var(--taille-petit); line-height: 1.7; }
+  .fiche__details li::before { content: '— '; color: var(--texte-discret); }
+  .fiche__retour { display: inline-block; margin-top: 28px; font-size: var(--taille-petit); color: var(--texte-discret); transition: color 0.25s; }
+  .fiche__retour:hover { color: var(--texte); }
+
+  /* Ordinateur et tablette : photos empilées à gauche, informations fixes à droite */
+  @media (min-width: 900px) {
+    .fiche { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 var(--marge); padding: 8px var(--marge) 0; }
+    .fiche__galerie { flex-direction: column; overflow: visible; gap: 8px; }
+    .fiche__photo { flex: none; }
+    .fiche__compteur { display: none; }
+    .fiche__infos { padding: 0; }
+    .fiche__infos-colle { position: sticky; top: 72px; }
+  }
+  @media (min-width: 1300px) {
+    .fiche__galerie { display: grid; grid-template-columns: 1fr 1fr; }
+  }
+
+  .fiche__autres { margin-top: 96px; }
+  .fiche__autres-titre {
+    margin: 0 var(--marge); font-size: var(--taille-petit); font-weight: 400;
+    text-transform: uppercase; color: var(--texte-discret); text-align: center;
+  }
+</style>
+
+<script>
+  const galerie = document.querySelector<HTMLElement>('[data-galerie]');
+  const compteur = document.querySelector<HTMLElement>('[data-galerie-compteur]');
+  if (galerie && compteur) {
+    const total = galerie.children.length;
+    galerie.addEventListener('scroll', () => {
+      const n = Math.round(galerie.scrollLeft / galerie.clientWidth) + 1;
+      compteur.textContent = `${n} / ${total}`;
+    }, { passive: true });
+  }
+</script>

@@ -25,6 +25,7 @@ const produits = defineCollection({
     collection: z.string().optional(),
     ordre: z.number().default(99),
     photos: z.array(z.string()).min(1),
+    photosPortees: z.array(z.string()).default([]),
     details: z.array(z.string()).default([]),
     masque: z.boolean().default(false),
   }),
