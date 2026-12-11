@@ -1,15 +1,11 @@
 ---
-// Pied de page minimal : « Contact » ouvre un e-mail vers l'adresse de reglages.json, puis les réseaux, mentions légales si renseignées, copyright.
-// Tout se règle dans contenus/reglages.json.
+// Pied de page minimal : copyright (et mentions légales si renseignées dans contenus/reglages.json).
+// Le contact et Instagram sont dans l'en-tête (bouton Contact).
 import reglages from '../../contenus/reglages.json';
 const annee = new Date().getFullYear();
 ---
 <footer class="pied">
   <div class="pied__liens">
-    {reglages.email
-      ? <a href={`mailto:${reglages.email}`} title={reglages.email}>Contact</a>
-      : <span class="pied__libelle">Contact</span>}
-    {reglages.reseaux.map((r) => <a href={r.lien} target="_blank" rel="noopener">{r.libelle}</a>)}
     {reglages.mentionsLegales && <a href={reglages.mentionsLegales}>Mentions légales</a>}
   </div>
   <p class="pied__copyright">© {annee} {reglages.nomMarque}</p>

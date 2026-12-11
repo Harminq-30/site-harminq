@@ -13,5 +13,28 @@
   ],
   "email": "harminqshop@gmail.com",
   "mentionsLegales": "",
-  "_aide": "Menus : laisser une liste vide [] pour ne rien afficher. Pour remettre un lien, ajouter { \"libelle\": \"Produits\", \"lien\": \"/produits\" }. email et mentionsLegales : laisser vide \"\" pour masquer."
+  "_aide": "Menus : laisser une liste vide [] pour ne rien afficher. Pour remettre un lien, ajouter { \"libelle\": \"Produits\", \"lien\": \"/produits\" }. email et mentionsLegales : laisser vide \"\" pour masquer.",
+  "contact": {
+    "_aide": "Bouton à droite de l'en-tête. Chaque option ouvre une page du site, ou un autre site si externe vaut true.",
+    "libelle": "Contact",
+    "options": [
+      {
+        "libelle": "Nous contacter",
+        "lien": "/contact",
+        "externe": false
+      },
+      {
+        "libelle": "Instagram",
+        "lien": "https://www.instagram.com/harminq30/",
+        "externe": true
+      }
+    ]
+  },
+  "formulaireContact": {
+    "_aide": "Les messages du formulaire de la page Contact sont envoyés à 'email' (ci-dessus) via le service gratuit FormSubmit.",
+    "titre": "Nous contacter",
+    "introduction": "Une question sur une pièce, une taille ou une collaboration ? Écrivez-nous, nous vous répondons rapidement.",
+    "messageEnvoye": "Merci, votre message a bien été envoyé. Nous vous répondons très vite.",
+    "messageErreur": "L'envoi n'a pas fonctionné. Réessayez dans un instant, ou écrivez-nous directement à"
+  }
 }

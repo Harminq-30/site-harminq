@@ -1,0 +1,15 @@
+---
+// Page affichée après l'envoi du formulaire si le JavaScript est désactivé.
+import Base from '../../layouts/Base.astro';
+import reglages from '../../../contenus/reglages.json';
+---
+<Base titre="Message envoyé">
+  <section class="merci">
+    <p>{reglages.formulaireContact.messageEnvoye}</p>
+    <a href="/">← Retour</a>
+  </section>
+</Base>
+<style>
+  .merci { max-width: 560px; margin: 0 auto; padding: 64px var(--marge) 0; display: flex; flex-direction: column; gap: 24px; }
+  .merci a { font-size: var(--taille-petit); text-transform: uppercase; color: var(--texte-discret); }
+</style>
