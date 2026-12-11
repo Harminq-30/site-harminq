@@ -31,10 +31,26 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
       <a href={reglages.lookbook.lien} class:list={['entete__lien', { actif: actif(reglages.lookbook.lien) }]}>{reglages.lookbook.libelle}</a>
     </div>
     <div class="entete__droite"><MenuContact /></div>
+    <!-- Mobile : bouton menu (3 traits) à gauche, qui regroupe Lookbook et Contact -->
+    <button class="entete__burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
+      aria-controls="panneau-mobile" data-burger>
+      <span></span><span></span><span></span>
+    </button>
     {avecMenu && <button class="entete__bouton" type="button" data-menu-ouvrir
       aria-expanded="false" aria-controls="menu-mobile">
       <span data-menu-libelle>MENU</span>
     </button>}
+  </div>
+
+  <div class="panneau" id="panneau-mobile" data-panneau hidden>
+    <nav class="panneau__liens" aria-label="Menu">
+      <a href={reglages.lookbook.lien} style="--i:0">{reglages.lookbook.libelle}</a>
+      <p class="panneau__groupe" style="--i:1">{reglages.contact.libelle}</p>
+      {reglages.contact.options.map((o, i) => (
+        <a href={o.lien} class="panneau__sous" style={`--i:${i + 2}`}
+          {...(o.externe ? { target: '_blank', rel: 'noopener' } : {})}>{o.libelle}</a>
+      ))}
+    </nav>
   </div>
 
   {avecMenu && <div class="menu-mobile" id="menu-mobile" data-menu-mobile hidden>
@@ -87,6 +103,46 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
     .entete__bouton { display: none; }
   }
 
+  /* Bouton menu mobile : 3 traits fins (celui du milieu plus court), qui se changent en croix */
+  .entete__burger {
+    display: none; grid-column: 1; grid-row: 1; justify-self: start; align-self: center;
+    position: relative; width: 22px; height: 14px; padding: 0;
+  }
+  .entete__burger span {
+    position: absolute; left: 0; height: 1.5px; width: 100%; background: var(--texte);
+    transition: transform 0.35s var(--courbe), opacity 0.25s, width 0.35s var(--courbe), top 0.35s var(--courbe);
+  }
+  .entete__burger span:nth-child(1) { top: 0; }
+  .entete__burger span:nth-child(2) { top: 6.25px; width: 60%; }
+  .entete__burger span:nth-child(3) { top: 12.5px; }
+  .entete__burger:hover span:nth-child(2) { width: 100%; }
+  .entete__burger[aria-expanded='true'] span:nth-child(1) { top: 6.25px; transform: rotate(45deg); }
+  .entete__burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .entete__burger[aria-expanded='true'] span:nth-child(3) { top: 6.25px; transform: rotate(-45deg); }
+
+  @media (max-width: 899px) {
+    .entete__gauche, .entete__droite { display: none; }
+    .entete__burger { display: block; }
+  }
+
+  /* Panneau du menu mobile : plein écran sous l'en-tête, texte seul */
+  .panneau {
+    position: fixed; inset: 0; top: var(--hauteur-entete-mobile, 54px);
+    background: var(--fond); padding: 32px var(--marge);
+    opacity: 0; transition: opacity 0.35s var(--courbe);
+  }
+  .panneau[hidden] { display: none; }
+  .panneau.est-ouvert { opacity: 1; }
+  .panneau__liens { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; font-size: 22px; }
+  .panneau__liens > * {
+    transform: translateY(10px); opacity: 0;
+    transition: transform 0.5s var(--courbe), opacity 0.5s var(--courbe), color 0.2s;
+    transition-delay: calc(var(--i) * 50ms + 60ms);
+  }
+  .panneau.est-ouvert .panneau__liens > * { transform: none; opacity: 1; }
+  .panneau__groupe { margin: 22px 0 0; font-size: var(--taille-petit); letter-spacing: 0.04em; color: var(--texte-discret); }
+  .panneau__sous { font-size: 16px; letter-spacing: 0.04em; }
+
   /* Menu mobile plein écran */
   .menu-mobile {
     position: fixed; inset: 0; top: var(--hauteur-entete-mobile, 54px);
@@ -117,6 +173,31 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
   const majHauteur = () => entete && document.documentElement.style.setProperty('--hauteur-entete-reelle', `${entete.offsetHeight}px`);
   majHauteur();
   window.addEventListener('resize', majHauteur);
+
+  // Menu mobile (bouton 3 traits)
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const panneau = document.querySelector<HTMLElement>('[data-panneau]');
+  if (entete && burger && panneau) {
+    const fermerPanneau = () => {
+      panneau.classList.remove('est-ouvert');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Ouvrir le menu');
+      window.dispatchEvent(new CustomEvent('defilement:reprendre'));
+      setTimeout(() => { if (!panneau.classList.contains('est-ouvert')) panneau.hidden = true; }, 350);
+    };
+    const ouvrirPanneau = () => {
+      entete.style.setProperty('--hauteur-entete-mobile', `${entete.getBoundingClientRect().bottom}px`);
+      panneau.hidden = false;
+      requestAnimationFrame(() => panneau.classList.add('est-ouvert'));
+      burger.setAttribute('aria-expanded', 'true');
+      burger.setAttribute('aria-label', 'Fermer le menu');
+      window.dispatchEvent(new CustomEvent('defilement:arreter'));
+    };
+    burger.addEventListener('click', () => (panneau.hidden ? ouvrirPanneau() : fermerPanneau()));
+    panneau.querySelectorAll('a').forEach((a) => a.addEventListener('click', fermerPanneau));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panneau.hidden) fermerPanneau(); });
+    window.addEventListener('resize', () => { if (window.innerWidth >= 900 && !panneau.hidden) fermerPanneau(); });
+  }
 
   if (entete && bouton && menu && libelle) {
     const fermer = () => {

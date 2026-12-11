@@ -28,7 +28,7 @@
     "_aide": "Nombre de produits par ligne selon l'écran. pleinEcran: true = sur ordinateur et tablette, les produits occupent toute la hauteur de l'écran.",
     "ordinateur": 2,
     "tablette": 2,
-    "mobile": 2,
+    "mobile": 1,
     "pleinEcran": true
   }
 }
