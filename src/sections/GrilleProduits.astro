@@ -14,16 +14,18 @@ const produits = (await getCollection('produits', (p) =>
 )).sort((a, b) => a.data.ordre - b.data.ordre);
 ---
 <section class:list={['grille', { 'grille--plein-ecran': pleinEcran }]} aria-label="Produits">
-  {produits.map((p, i) => (
+  {produits.map((p, i) => {
+    const [premiere, seconde] = p.data.accueilDos && p.data.photos[1] ? [p.data.photos[1], p.data.photos[0]] : p.data.photos;
+    return (
     <a href={`/produits/${p.id}`} class="grille__produit" data-apparition>
       <div class="grille__image">
-        <img src={p.data.photos[0]} alt={p.data.nom} width="1400" height="1400"
+        <img src={premiere} alt={p.data.nom} width="1400" height="1400"
           loading={i < 12 ? 'eager' : 'lazy'} />
-        {p.data.photos[1] && <img class="grille__image-survol" src={p.data.photos[1]} alt="" width="1400" height="1400" loading="lazy" />}
+        {seconde && <img class="grille__image-survol" src={seconde} alt="" width="1400" height="1400" loading="lazy" />}
       </div>
       <span class="grille__nom">{p.data.nom}</span>
     </a>
-  ))}
+  );})}
 </section>
 
 <style>

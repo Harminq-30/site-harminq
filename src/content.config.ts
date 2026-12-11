@@ -27,6 +27,7 @@ const produits = defineCollection({
     ordre: z.number().default(99),
     photos: z.array(z.string()).min(1),
     photosPortees: z.array(z.string()).default([]),
+    accueilDos: z.boolean().default(false), // true : la grille montre le dos d'abord, la face au survol
     details: z.array(z.string()).default([]),
     infos: z.array(z.object({
       titre: z.string(),

@@ -9,6 +9,8 @@ ordre: 1
 photos:
   - /images/produits/tee-healin-face.jpg
   - /images/produits/tee-healin-dos.jpg
+# Sur l'accueil : montrer d'abord le dos (graphisme « Healin' »), la face au survol
+accueilDos: true
 # Photos portées : affichées sous les photos détourées sur la fiche produit
 photosPortees:
   - /images/produits/tee-healin-porte-face.jpg
