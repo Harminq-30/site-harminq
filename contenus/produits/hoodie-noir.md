@@ -13,11 +13,32 @@ photos:
 photosPortees:
   - /images/produits/hoodie-noir-porte-face.jpg
   - /images/produits/hoodie-noir-porte-dos.jpg
-# Détails affichés en liste sur la fiche (laisser vide pour ne rien afficher)
-details:
-  - "Molleton noir délavé, coupe ample"
-  - "Impression HARMINQ et emblème sur la poitrine"
-  - "Effet troué au dos"
+# Blocs d'informations affichés en menus déroulants sur la fiche (dans cet ordre)
+infos:
+  - titre: "Détails du produit"
+    lignes:
+      - { libelle: "Genre", valeur: "Unisexe" }
+      - { libelle: "Coupe", valeur: "Oversize" }
+      - { libelle: "Encolure", valeur: "Capuche classique" }
+      - { libelle: "Manches", valeur: "Épaules tombantes" }
+      - { libelle: "Longueur de manche", valeur: "Manches longues" }
+  - titre: "Matière et composition"
+    lignes:
+      - { libelle: "Tissu", valeur: "Molleton gratté" }
+      - { libelle: "Coton", valeur: "100 %" }
+  - titre: "Infos mannequin"
+    lignes:
+      - { libelle: "Genre", valeur: "Homme" }
+      - { libelle: "Taille", valeur: "190 cm" }
+      - { libelle: "Poids", valeur: "76 kg" }
+      - { libelle: "Taille portée", valeur: "XL" }
+  - titre: "Entretien"
+    lignes:
+      - { libelle: "Lavage", valeur: "En machine à 30 °C, cycle délicat" }
+      - { libelle: "Javel", valeur: "Ne pas utiliser" }
+      - { libelle: "Séchage", valeur: "Suspendu à l'air libre" }
+      - { libelle: "Repassage", valeur: "110 °C maximum, éviter l'impression" }
+      - { libelle: "Nettoyage à sec", valeur: "Interdit" }
 # Guide des tailles (en cm). Une ligne par mesure, une valeur par taille.
 guideTailles:
   unite: cm
