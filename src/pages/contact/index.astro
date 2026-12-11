@@ -45,12 +45,12 @@ const pageMerci = new URL('/contact/merci', Astro.site).href;
   .formulaire__titre { margin: 0; font-size: var(--taille-menu); font-weight: 500; text-transform: uppercase; }
   .formulaire__intro { margin: 12px 0 32px; color: var(--texte-discret); }
   .formulaire__champs { display: flex; flex-direction: column; gap: 20px; }
-  .champ { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .champ { display: flex; flex-direction: column; align-items: stretch; gap: 6px; text-align: left; }
   .champ__libelle { font-size: var(--taille-petit); text-transform: uppercase; }
   .champ input, .champ textarea {
     font: inherit; color: var(--texte); background: var(--fond);
     border: 1px solid var(--bordure); border-radius: var(--arrondi);
-    padding: 12px; width: 100%; resize: vertical; text-align: center;
+    padding: 12px; width: 100%; resize: vertical; text-align: left;
     transition: border-color 0.25s;
   }
   .champ input:focus, .champ textarea:focus { outline: none; border-color: var(--texte); }
