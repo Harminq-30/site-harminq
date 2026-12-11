@@ -27,6 +27,9 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
         <a href={l.lien} class:list={{ actif: actif(l.lien) }}>{l.libelle}</a>
       ))}
     </nav>}
+    <div class="entete__gauche">
+      <a href={reglages.lookbook.lien} class:list={['entete__lien', { actif: actif(reglages.lookbook.lien) }]}>{reglages.lookbook.libelle}</a>
+    </div>
     <div class="entete__droite"><MenuContact /></div>
     {avecMenu && <button class="entete__bouton" type="button" data-menu-ouvrir
       aria-expanded="false" aria-controls="menu-mobile">
@@ -68,6 +71,10 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
   .entete__menu--droite { justify-content: flex-end; }
   .entete__menu a { transition: opacity 0.25s; }
   .entete__menu a:hover, .entete__menu a.actif { opacity: 0.45; }
+  /* Lookbook à gauche, même style que le bouton Contact */
+  .entete__gauche { grid-column: 1; grid-row: 1; justify-self: start; align-self: center; font-size: var(--taille-petit); }
+  .entete__lien { letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; transition: opacity 0.25s; }
+  .entete__lien:hover, .entete__lien.actif { opacity: 0.45; }
   .entete__droite { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; } /* centré sur la hauteur du logo */
   .entete__bouton { grid-column: 3; justify-self: end; padding: 0; font-size: inherit; letter-spacing: inherit; }
 

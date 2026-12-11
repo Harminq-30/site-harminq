@@ -1,0 +1,18 @@
+---
+// Page Lookbook (provisoire). Textes modifiables dans contenus/reglages.json > lookbook.
+import Base from '../../layouts/Base.astro';
+import reglages from '../../../contenus/reglages.json';
+const l = reglages.lookbook;
+---
+<Base titre={l.titrePage}>
+  <section class="lookbook">
+    <h1 class="lookbook__titre">{l.titrePage}</h1>
+    <p class="lookbook__texte">{l.textePage}</p>
+  </section>
+</Base>
+
+<style>
+  .lookbook { padding: 120px var(--marge); text-align: center; min-height: 50vh; }
+  .lookbook__titre { margin: 0; font-size: var(--taille-menu); font-weight: 500; text-transform: uppercase; }
+  .lookbook__texte { margin: 12px 0 0; color: var(--texte-discret); }
+</style>

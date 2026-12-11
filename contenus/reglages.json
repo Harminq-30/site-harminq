@@ -36,5 +36,11 @@
     "introduction": "Une question sur une pièce, une taille ou une collaboration ? Écrivez-nous, nous vous répondons rapidement.",
     "messageEnvoye": "Merci, votre message a bien été envoyé. Nous vous répondons très vite.",
     "messageErreur": "L'envoi n'a pas fonctionné. Réessayez dans un instant, ou écrivez-nous directement à"
+  },
+  "lookbook": {
+    "libelle": "Lookbook",
+    "lien": "/lookbook",
+    "titrePage": "Lookbook",
+    "textePage": "Bientôt disponible."
   }
 }
