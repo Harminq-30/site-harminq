@@ -68,7 +68,7 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
   .entete__menu--droite { justify-content: flex-end; }
   .entete__menu a { transition: opacity 0.25s; }
   .entete__menu a:hover, .entete__menu a.actif { opacity: 0.45; }
-  .entete__droite { grid-column: 3; grid-row: 1; justify-self: end; }
+  .entete__droite { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; } /* centré sur la hauteur du logo */
   .entete__bouton { grid-column: 3; justify-self: end; padding: 0; font-size: inherit; letter-spacing: inherit; }
 
   @media (min-width: 900px) {
