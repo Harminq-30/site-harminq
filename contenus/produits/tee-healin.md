@@ -13,10 +13,32 @@ photos:
 photosPortees:
   - /images/produits/tee-healin-porte-face.jpg
   - /images/produits/tee-healin-porte-dos.jpg
-# Détails affichés en liste sur la fiche (laisser vide pour ne rien afficher)
-details:
-  - "Coton blanc, coupe ample"
-  - "Impression au dos : I NEED ME SOME HEALIN' & HARMINQ"
+# Blocs d'informations affichés en menus déroulants sur la fiche (dans cet ordre)
+infos:
+  - titre: "Détails du produit"
+    lignes:
+      - { libelle: "Genre", valeur: "Unisexe" }
+      - { libelle: "Coupe", valeur: "Oversize" }
+      - { libelle: "Encolure", valeur: "Col rond" }
+      - { libelle: "Manches", valeur: "Épaules tombantes" }
+      - { libelle: "Longueur de manche", valeur: "Manches courtes" }
+  - titre: "Matière et composition"
+    lignes:
+      - { libelle: "Coton", valeur: "74 %" }
+      - { libelle: "Sorona", valeur: "26 %" }
+  - titre: "Infos mannequin"
+    lignes:
+      - { libelle: "Genre", valeur: "Homme" }
+      - { libelle: "Taille", valeur: "192 cm" }
+      - { libelle: "Poids", valeur: "70 kg" }
+      - { libelle: "Taille portée", valeur: "M" }
+  - titre: "Entretien"
+    lignes:
+      - { libelle: "Lavage", valeur: "En machine à 30 °C, cycle délicat" }
+      - { libelle: "Javel", valeur: "Ne pas utiliser" }
+      - { libelle: "Séchage", valeur: "Sèche-linge, température basse" }
+      - { libelle: "Repassage", valeur: "Température basse, éviter l'impression" }
+      - { libelle: "Nettoyage à sec", valeur: "Interdit" }
 # Guide des tailles (en cm, converti depuis les pouces). Une ligne par mesure, une valeur par taille.
 guideTailles:
   unite: cm

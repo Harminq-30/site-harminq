@@ -1,0 +1,25 @@
+---
+// Bloc d'informations (détails, matière, mannequin, entretien…) dans un menu déroulant.
+// Les textes se modifient dans la fiche du produit (contenus/produits/…, partie infos).
+import Depliant from './Depliant.astro';
+interface Props { titre: string; lignes: { libelle: string; valeur: string }[] }
+const { titre, lignes } = Astro.props;
+---
+<Depliant titre={titre}>
+  <dl class="infos">
+    {lignes.map((l) => (
+      <div class="infos__ligne">
+        <dt>{l.libelle}</dt>
+        <dd>{l.valeur}</dd>
+      </div>
+    ))}
+  </dl>
+</Depliant>
+
+<style>
+  .infos { margin: 0; font-size: var(--taille-petit); }
+  .infos__ligne { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--bordure); }
+  .infos__ligne:last-child { border-bottom: 0; }
+  .infos dt { color: var(--texte-discret); }
+  .infos dd { margin: 0; text-align: right; }
+</style>

@@ -1,0 +1,23 @@
+---
+// Petit menu déroulant réutilisable : un titre cliquable qui déplie son contenu.
+// Utilisé pour le guide des tailles et les blocs d'informations des fiches produit.
+interface Props { titre: string }
+const { titre } = Astro.props;
+---
+<details class="depliant">
+  <summary class="depliant__titre">{titre} <span class="depliant__signe" aria-hidden="true">+</span></summary>
+  <div class="depliant__contenu"><slot /></div>
+</details>
+
+<style>
+  .depliant { border-bottom: 1px solid var(--bordure); }
+  .depliant:first-of-type { border-top: 1px solid var(--bordure); }
+  .depliant__titre {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; cursor: pointer; list-style: none; font-size: var(--taille-petit);
+  }
+  .depliant__titre::-webkit-details-marker { display: none; }
+  .depliant__signe { transition: transform 0.3s var(--courbe); }
+  .depliant[open] .depliant__signe { transform: rotate(45deg); }
+  .depliant__contenu { padding-bottom: 16px; }
+</style>
