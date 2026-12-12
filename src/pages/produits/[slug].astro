@@ -73,7 +73,7 @@ const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !=
   }
   .fiche__galerie::-webkit-scrollbar { display: none; }
   .fiche__photo { flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 4 / 5; background: var(--fond); }
-  .fiche__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .fiche__photo img { width: 100%; height: 100%; object-fit: contain; } /* photos entières, jamais rognées */
   .fiche__photo--detouree img { object-fit: contain; padding: 6%; mix-blend-mode: multiply; } /* fond de photo fondu dans le blanc */
   .fiche__compteur { margin: 8px var(--marge) 0; font-size: var(--taille-petit); color: var(--texte-discret); text-align: center; }
 
