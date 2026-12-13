@@ -28,6 +28,7 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
       ))}
     </nav>}
     <div class="entete__gauche">
+      <a href={reglages.collection.lien} class:list={['entete__lien', { actif: chemin === reglages.collection.lien }]}>{reglages.collection.libelle}</a>
       <a href={reglages.lookbook.lien} class:list={['entete__lien', { actif: actif(reglages.lookbook.lien) }]}>{reglages.lookbook.libelle}</a>
     </div>
     <div class="entete__droite"><MenuContact /></div>
@@ -44,10 +45,11 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
 
   <div class="panneau" id="panneau-mobile" data-panneau hidden>
     <nav class="panneau__liens" aria-label="Menu">
-      <a href={reglages.lookbook.lien} style="--i:0">{reglages.lookbook.libelle}</a>
-      <p class="panneau__groupe" style="--i:1">{reglages.contact.libelle}</p>
+      <a href={reglages.collection.lien} style="--i:0">{reglages.collection.libelle}</a>
+      <a href={reglages.lookbook.lien} style="--i:1">{reglages.lookbook.libelle}</a>
+      <p class="panneau__groupe" style="--i:2">{reglages.contact.libelle}</p>
       {reglages.contact.options.map((o, i) => (
-        <a href={o.lien} class="panneau__sous" style={`--i:${i + 2}`}
+        <a href={o.lien} class="panneau__sous" style={`--i:${i + 3}`}
           {...(o.externe ? { target: '_blank', rel: 'noopener' } : {})}>{o.libelle}</a>
       ))}
     </nav>
@@ -88,7 +90,7 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
   .entete__menu a { transition: opacity 0.25s; }
   .entete__menu a:hover, .entete__menu a.actif { opacity: 0.45; }
   /* Lookbook à gauche, même style que le bouton Contact */
-  .entete__gauche { grid-column: 1; grid-row: 1; justify-self: start; align-self: center; font-size: var(--taille-petit); }
+  .entete__gauche { grid-column: 1; grid-row: 1; justify-self: start; align-self: center; display: flex; gap: 24px; font-size: var(--taille-petit); }
   .entete__lien { letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; transition: opacity 0.25s; }
   .entete__lien:hover, .entete__lien.actif { opacity: 0.45; }
   .entete__droite { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; } /* centré sur la hauteur du logo */

@@ -42,5 +42,9 @@
     "lien": "/lookbook",
     "titrePage": "Lookbook",
     "textePage": "Bientôt disponible."
+  },
+  "collection": {
+    "libelle": "Collection",
+    "lien": "/"
   }
 }
