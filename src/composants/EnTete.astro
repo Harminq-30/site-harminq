@@ -31,7 +31,14 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
       <a href={reglages.collection.lien} class:list={['entete__lien', { actif: chemin === reglages.collection.lien }]}>{reglages.collection.libelle}</a>
       <a href={reglages.lookbook.lien} class:list={['entete__lien', { actif: actif(reglages.lookbook.lien) }]}>{reglages.lookbook.libelle}</a>
     </div>
-    <div class="entete__droite"><MenuContact /></div>
+    <div class="entete__droite">
+      <MenuContact />
+      {reglages.boutiqueSimulee.active && (
+        <a href="/panier" class:list={['entete__lien', 'entete__panier', { actif: actif('/panier') }]}>
+          Panier (<span data-panier-nombre>0</span>)
+        </a>
+      )}
+    </div>
     <!-- Mobile : bouton menu (3 traits) à gauche, qui regroupe Lookbook et Contact -->
     <button class="entete__burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
       aria-controls="panneau-mobile" data-burger>
@@ -93,7 +100,7 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
   .entete__gauche { grid-column: 1; grid-row: 1; justify-self: start; align-self: center; display: flex; gap: 24px; font-size: var(--taille-petit); }
   .entete__lien { letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; transition: opacity 0.25s; }
   .entete__lien:hover, .entete__lien.actif { opacity: 0.45; }
-  .entete__droite { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; } /* centré sur la hauteur du logo */
+  .entete__droite { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; display: flex; align-items: center; gap: 24px; font-size: var(--taille-petit); } /* centré sur la hauteur du logo */
   .entete__bouton { grid-column: 3; justify-self: end; padding: 0; font-size: inherit; letter-spacing: inherit; }
 
   @media (min-width: 900px) {
@@ -123,7 +130,7 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
   .entete__burger[aria-expanded='true'] span:nth-child(3) { top: 6.25px; transform: rotate(-45deg); }
 
   @media (max-width: 899px) {
-    .entete__gauche, .entete__droite { display: none; }
+    .entete__gauche, .entete__droite :global(.contact) { display: none; }
     .entete__burger { display: block; }
   }
 
@@ -166,6 +173,7 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
 </style>
 
 <script>
+  import { majCompteurs } from '../scripts/panier';
   const entete = document.querySelector<HTMLElement>('[data-entete]');
   const bouton = document.querySelector<HTMLButtonElement>('[data-menu-ouvrir]');
   const menu = document.querySelector<HTMLElement>('[data-menu-mobile]');
@@ -175,6 +183,11 @@ const avecMenu = tousLesLiens.length > 0; // sans lien : logo seul, pas de bouto
   const majHauteur = () => entete && document.documentElement.style.setProperty('--hauteur-entete-reelle', `${entete.offsetHeight}px`);
   majHauteur();
   window.addEventListener('resize', majHauteur);
+
+  // Compteur du panier simulé
+  majCompteurs();
+  window.addEventListener('panier:maj', majCompteurs);
+  window.addEventListener('storage', majCompteurs);
 
   // Menu mobile (bouton 3 traits)
   const burger = document.querySelector<HTMLButtonElement>('[data-burger]');

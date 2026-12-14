@@ -1,0 +1,42 @@
+---
+// Confirmation de commande (SIMULATION) : affiche le récapitulatif gardé dans le navigateur.
+import Base from '../../layouts/Base.astro';
+import BandeauSimulation from '../../composants/BandeauSimulation.astro';
+---
+<Base titre="Commande confirmée">
+  <section class="confirmation">
+    <BandeauSimulation />
+    <h1 class="confirmation__titre" data-titre>Merci pour votre commande</h1>
+    <p class="confirmation__texte" data-texte>Aucune commande récente.</p>
+    <ul class="confirmation__liste" data-liste></ul>
+    <p class="confirmation__total" data-total></p>
+    <a href="/" class="bouton-noir">Retour à la collection</a>
+  </section>
+</Base>
+
+<style>
+  .confirmation { max-width: 560px; margin: 0 auto; padding: 48px var(--marge) 0; text-align: center; text-transform: uppercase; }
+  .confirmation__titre { margin: 0; font-size: var(--taille-menu); font-weight: 500; }
+  .confirmation__texte { margin: 14px 0 28px; color: var(--texte-discret); text-transform: none; }
+  .confirmation__liste { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--bordure); text-align: left; }
+  .confirmation__liste :global(li) { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--bordure); font-size: var(--taille-petit); }
+  .confirmation__total { display: flex; justify-content: space-between; margin: 16px 0 28px; }
+  .confirmation__total:empty { display: none; }
+</style>
+
+<script>
+  import { euros } from '../../scripts/panier';
+  const echapper = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const moyens: Record<string, string> = { carte: 'carte bancaire', paypal: 'PayPal', applepay: 'Apple Pay' };
+  const brut = sessionStorage.getItem('harminq-commande');
+  if (brut) {
+    const c = JSON.parse(brut);
+    document.querySelector('[data-titre]')!.textContent = `Merci ${c.prenom} !`;
+    document.querySelector('[data-texte]')!.textContent =
+      `Commande ${c.numero} confirmée (simulation), payée par ${moyens[c.moyen] ?? c.moyen}. Un e-mail de confirmation serait envoyé à ${c.email}.`;
+    document.querySelector('[data-liste]')!.innerHTML = c.articles.map((a: any) =>
+      `<li><span>${echapper(a.nom)} · Taille ${echapper(a.taille)} × ${a.quantite}</span><span>${euros(a.prix * a.quantite)}</span></li>`).join('')
+      + `<li><span>Livraison</span><span>${c.livraison ? euros(c.livraison) : 'Offerte'}</span></li>`;
+    document.querySelector('[data-total]')!.innerHTML = `<span>Total</span><span>${euros(c.total)}</span>`;
+  }
+</script>

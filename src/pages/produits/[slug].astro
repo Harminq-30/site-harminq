@@ -1,12 +1,13 @@
 ---
 // Fiche produit : photos à gauche (détourées puis portées), informations à droite.
 // Sur mobile : les photos défilent de côté avec un compteur, les informations sont dessous.
-// Site vitrine : prix affiché à titre indicatif, aucune taille à choisir, aucun bouton d'achat.
+// Boutique SIMULÉE (reglages.json > boutiqueSimulee.active) : choix de taille + ajout au panier, sans paiement réel.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import GrilleProduits from '../../sections/GrilleProduits.astro';
 import GuideTailles from '../../composants/GuideTailles.astro';
 import BlocInfos from '../../composants/BlocInfos.astro';
+import reglages from '../../../contenus/reglages.json';
 
 export async function getStaticPaths() {
   const produits = await getCollection('produits', (p) => !p.data.masque);
@@ -17,6 +18,9 @@ const { produit } = Astro.props;
 const { nom, prix, details, photos, photosPortees, guideTailles, infos } = produit.data;
 const toutesLesPhotos = [...photos, ...photosPortees]; // packshots d'abord, puis photos portées
 const description = produit.body?.trim();
+const boutique = reglages.boutiqueSimulee.active && !!prix;
+const prixNombre = prix ? Number(prix.replace(/[^0-9,.]/g, '').replace(',', '.')) : 0;
+const tailles = guideTailles?.tailles ?? ['Taille unique'];
 const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !== produit.id)).length;
 ---
 <Base titre={nom} description={description || nom}>
@@ -34,6 +38,18 @@ const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !=
       <div class="fiche__infos-colle">
         <h1 class="fiche__nom">{nom}</h1>
         {prix && <p class="fiche__prix">{prix}</p>}
+        {boutique && (
+          <div class="achat" data-achat data-id={produit.id} data-nom={nom} data-prix={prixNombre} data-photo={photos[0]}>
+            <p class="achat__libelle">Taille</p>
+            <div class="achat__tailles" role="radiogroup" aria-label="Choisir une taille">
+              {tailles.map((t) => (
+                <button type="button" class="achat__taille" role="radio" aria-checked="false" data-taille={t}>{t}</button>
+              ))}
+            </div>
+            <button type="button" class="achat__ajouter" data-ajouter disabled>Choisir une taille</button>
+            <p class="achat__message" data-achat-message role="status" aria-live="polite"></p>
+          </div>
+        )}
         {description && <p class="fiche__description">{description}</p>}
         {details.length > 0 && (
           <ul class="fiche__details">
@@ -84,6 +100,26 @@ const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !=
   .fiche__details { margin: 16px 0 0; padding: 0; list-style: none; font-size: var(--taille-petit); line-height: 1.7; }
   .fiche__details li::before { content: '— '; color: var(--texte-discret); }
   .fiche__depliants { margin-top: 24px; }
+
+  /* Choix de taille et ajout au panier (boutique simulée) */
+  .achat { margin-top: 24px; }
+  .achat__libelle { margin: 0 0 10px; font-size: var(--taille-petit); color: var(--texte-discret); }
+  .achat__tailles { display: flex; flex-wrap: wrap; gap: 6px; }
+  .achat__taille {
+    min-width: 48px; padding: 10px 12px; border: 1px solid var(--bordure);
+    font-size: var(--taille-petit); text-transform: uppercase; transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+  .achat__taille:hover { border-color: var(--texte); }
+  .achat__taille[aria-checked='true'] { background: var(--texte); color: var(--fond); border-color: var(--texte); }
+  .achat__ajouter {
+    display: block; width: 100%; margin-top: 14px; padding: 15px;
+    background: var(--texte); color: var(--fond);
+    font-size: var(--taille-petit); text-transform: uppercase; letter-spacing: 0.04em; transition: opacity 0.25s;
+  }
+  .achat__ajouter:hover { opacity: 0.8; }
+  .achat__ajouter:disabled { opacity: 0.35; cursor: not-allowed; }
+  .achat__message { margin: 10px 0 0; min-height: 1.2em; font-size: var(--taille-petit); text-transform: none; }
+  .achat__message a { text-decoration: underline; }
   .fiche__retour { display: inline-block; margin-top: 28px; font-size: var(--taille-petit); color: var(--texte-discret); transition: color 0.25s; }
   .fiche__retour:hover { color: var(--texte); }
 
@@ -106,6 +142,31 @@ const autres = (await getCollection('produits', (p) => !p.data.masque && p.id !=
     text-transform: uppercase; color: var(--texte-discret); text-align: center;
   }
 </style>
+
+<script>
+  import { ajouter } from '../../scripts/panier';
+  const achat = document.querySelector<HTMLElement>('[data-achat]');
+  if (achat) {
+    const boutonsTaille = achat.querySelectorAll<HTMLButtonElement>('[data-taille]');
+    const ajouterBtn = achat.querySelector<HTMLButtonElement>('[data-ajouter]')!;
+    const message = achat.querySelector<HTMLElement>('[data-achat-message]')!;
+    let taille = '';
+    boutonsTaille.forEach((b) => b.addEventListener('click', () => {
+      taille = b.dataset.taille!;
+      boutonsTaille.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      ajouterBtn.disabled = false;
+      ajouterBtn.textContent = 'Ajouter au panier';
+      message.textContent = '';
+    }));
+    if (boutonsTaille.length === 1) boutonsTaille[0].click();
+    ajouterBtn.addEventListener('click', () => {
+      if (!taille) return;
+      const d = achat.dataset;
+      ajouter({ id: d.id!, nom: d.nom!, prix: Number(d.prix), photo: d.photo!, taille });
+      message.innerHTML = `Ajouté au panier (taille ${taille}). <a href="/panier">Voir le panier</a>`;
+    });
+  }
+</script>
 
 <script>
   const galerie = document.querySelector<HTMLElement>('[data-galerie]');

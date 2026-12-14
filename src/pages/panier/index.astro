@@ -1,0 +1,86 @@
+---
+// Page Panier (SIMULATION) : le contenu est lu dans le navigateur, rien n'est envoyé.
+import Base from '../../layouts/Base.astro';
+import BandeauSimulation from '../../composants/BandeauSimulation.astro';
+---
+<Base titre="Panier">
+  <section class="panier">
+    <h1 class="panier__titre">Panier</h1>
+    <BandeauSimulation />
+
+    <p class="panier__vide" data-vide hidden>Votre panier est vide. <a href="/">Voir la collection</a></p>
+    <ul class="panier__liste" data-liste></ul>
+
+    <div class="panier__bas" data-bas hidden>
+      <p class="panier__ligne"><span>Sous-total</span><span data-sous-total></span></p>
+      <p class="panier__note">Livraison calculée à l'étape suivante.</p>
+      <a href="/paiement" class="bouton-noir">Passer au paiement</a>
+      <a href="/" class="panier__continuer">← Continuer mes achats</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .panier { max-width: 720px; margin: 0 auto; padding: 48px var(--marge) 0; text-transform: uppercase; }
+  .panier__titre { margin: 0 0 24px; font-size: var(--taille-menu); font-weight: 500; text-align: center; }
+  .panier__vide { text-align: center; text-transform: none; color: var(--texte-discret); }
+  .panier__vide a { color: var(--texte); text-decoration: underline; }
+  .panier__liste { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--bordure); }
+  .panier__liste :global(li) {
+    display: grid; grid-template-columns: 88px 1fr auto; gap: 16px; align-items: center;
+    padding: 16px 0; border-bottom: 1px solid var(--bordure); font-size: var(--taille-petit);
+  }
+  .panier__liste :global(img) { width: 88px; height: 88px; object-fit: contain; }
+  .panier__liste :global(.article__nom) { margin: 0; font-size: var(--taille-texte); }
+  .panier__liste :global(.article__taille) { margin: 4px 0 10px; color: var(--texte-discret); }
+  .panier__liste :global(.quantite) { display: inline-flex; align-items: center; border: 1px solid var(--bordure); }
+  .panier__liste :global(.quantite button) { width: 32px; height: 32px; }
+  .panier__liste :global(.quantite span) { min-width: 24px; text-align: center; }
+  .panier__liste :global(.article__retirer) { margin-left: 14px; color: var(--texte-discret); text-decoration: underline; font-size: var(--taille-petit); }
+  .panier__liste :global(.article__prix) { font-size: var(--taille-texte); }
+  .panier__bas { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .panier__ligne { display: flex; justify-content: space-between; margin: 0; font-size: var(--taille-texte); }
+  .panier__note { margin: 0; font-size: var(--taille-petit); color: var(--texte-discret); text-transform: none; }
+  .panier__continuer { text-align: center; font-size: var(--taille-petit); color: var(--texte-discret); }
+</style>
+
+<script>
+  import { lirePanier, changerQuantite, sousTotal, euros } from '../../scripts/panier';
+  const liste = document.querySelector<HTMLElement>('[data-liste]')!;
+  const vide = document.querySelector<HTMLElement>('[data-vide]')!;
+  const bas = document.querySelector<HTMLElement>('[data-bas]')!;
+  const total = document.querySelector<HTMLElement>('[data-sous-total]')!;
+  const echapper = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+  function afficher() {
+    const articles = lirePanier();
+    vide.hidden = articles.length > 0;
+    bas.hidden = articles.length === 0;
+    liste.innerHTML = articles.map((a, i) => `
+      <li>
+        <a href="/produits/${echapper(a.id)}"><img src="${echapper(a.photo)}" alt="" /></a>
+        <div>
+          <p class="article__nom">${echapper(a.nom)}</p>
+          <p class="article__taille">Taille ${echapper(a.taille)}</p>
+          <span class="quantite">
+            <button type="button" data-moins="${i}" aria-label="Retirer un">−</button>
+            <span>${a.quantite}</span>
+            <button type="button" data-plus="${i}" aria-label="Ajouter un">+</button>
+          </span>
+          <button type="button" class="article__retirer" data-retirer="${i}">Retirer</button>
+        </div>
+        <span class="article__prix">${euros(a.prix * a.quantite)}</span>
+      </li>`).join('');
+    total.textContent = euros(sousTotal(articles));
+  }
+  liste.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    const articles = lirePanier();
+    if (b.dataset.plus) { const i = +b.dataset.plus; changerQuantite(i, articles[i].quantite + 1); }
+    if (b.dataset.moins) { const i = +b.dataset.moins; changerQuantite(i, articles[i].quantite - 1); }
+    if (b.dataset.retirer) changerQuantite(+b.dataset.retirer, 0);
+  });
+  window.addEventListener('panier:maj', afficher);
+  afficher();
+</script>

@@ -1,0 +1,12 @@
+---
+// Petit bandeau qui rappelle que la boutique est une simulation (texte dans reglages.json > boutiqueSimulee).
+import reglages from '../../contenus/reglages.json';
+---
+<p class="simulation">{reglages.boutiqueSimulee.avertissement}</p>
+
+<style>
+  .simulation {
+    margin: 0 0 28px; padding: 10px 12px; border: 1px dashed var(--bordure);
+    font-size: var(--taille-petit); color: var(--texte-discret); text-align: center; text-transform: none;
+  }
+</style>

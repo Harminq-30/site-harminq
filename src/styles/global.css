@@ -91,3 +91,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* Bouton noir pleine largeur (panier, paiement : boutique simulée) */
+.bouton-noir {
+  display: block; width: 100%; padding: 15px; text-align: center; cursor: pointer;
+  background: var(--texte); color: var(--fond); border: 0;
+  font: inherit; font-size: var(--taille-petit); text-transform: uppercase; letter-spacing: 0.04em; transition: opacity 0.25s;
+}
+.bouton-noir:hover { opacity: 0.8; }
+.bouton-noir:disabled { opacity: 0.4; cursor: wait; }

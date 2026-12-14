@@ -46,5 +46,21 @@
   "collection": {
     "libelle": "Collection",
     "lien": "/"
+  },
+  "boutiqueSimulee": {
+    "active": true,
+    "avertissement": "Mode simulation : aucun paiement réel n'est effectué et aucune commande n'est envoyée.",
+    "livraisons": [
+      {
+        "id": "standard",
+        "libelle": "Livraison standard (3 à 5 jours)",
+        "prix": 0
+      },
+      {
+        "id": "express",
+        "libelle": "Livraison express (24 à 48 h)",
+        "prix": 9
+      }
+    ]
   }
 }
