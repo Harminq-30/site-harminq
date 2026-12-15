@@ -16,11 +16,7 @@ const deux = (n: number) => String(n).padStart(2, '0');
 ---
 <Base titre={page.titre} description={`${page.titre} · ${page.sousTitre}`}>
   <section class="lookbook">
-    <header class="lookbook__entete" data-apparition>
-      <h1 class="lookbook__titre">{page.titre}</h1>
-      <p class="lookbook__sous-titre">{page.sousTitre}</p>
-      <p class="lookbook__compte">{deux(total)} photos</p>
-    </header>
+    <h1 class="sr-only">{page.titre}</h1>
 
     {rangees.map((r) => (
       <div class:list={['rangee', `rangee--${r.disposition}`]}>
@@ -33,7 +29,6 @@ const deux = (n: number) => String(n).padStart(2, '0');
                 alt={`${page.titre} Harminq, photo ${p.numero}`} width="1200" height="1800"
                 loading={p.numero <= 2 ? 'eager' : 'lazy'} />
             </button>
-            <figcaption class="look__numero">{deux(p.numero)} / {deux(total)}</figcaption>
           </figure>
         ))}
       </div>
@@ -55,11 +50,8 @@ const deux = (n: number) => String(n).padStart(2, '0');
 </script>
 
 <style>
-  .lookbook { padding: 0 var(--marge); text-transform: uppercase; }
-  .lookbook__entete { padding: 72px 0 64px; text-align: center; }
-  .lookbook__titre { margin: 0; font-size: var(--taille-menu); font-weight: 500; letter-spacing: 0.04em; }
-  .lookbook__sous-titre { margin: 10px 0 0; font-size: var(--taille-petit); }
-  .lookbook__compte { margin: 4px 0 0; font-size: var(--taille-petit); color: var(--texte-discret); }
+  .lookbook { padding: 0 var(--marge); } /* photos collées sous l'en-tête, sans texte */
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* Rangées : une colonne sur mobile, mise en page magazine sur ordinateur */
   .rangee { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; }
@@ -70,7 +62,6 @@ const deux = (n: number) => String(n).padStart(2, '0');
   .look__bouton { display: block; width: 100%; padding: 0; cursor: zoom-in; overflow: hidden; background: #f2f2f2; }
   .look img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; transition: transform 1.2s var(--courbe); }
   .look__bouton:hover img { transform: scale(1.02); }
-  .look__numero { margin-top: 6px; font-size: 10px; letter-spacing: 0.06em; color: var(--texte-discret); }
 
   /* Ordinateur : rangées régulières de 3 ou 2 photos côte à côte, sans décalage */
   @media (min-width: 900px) {
