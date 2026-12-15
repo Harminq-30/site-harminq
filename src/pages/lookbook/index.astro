@@ -1,18 +1,161 @@
 ---
-// Page Lookbook (provisoire). Textes modifiables dans contenus/reglages.json > lookbook.
+// Page Lookbook : photos en noir et blanc mises en page comme un magazine (rangées variées),
+// numérotées discrètement. Un clic ouvre la photo en plein écran (flèches, clavier, glisser sur mobile).
+// Contenu et ordre des photos : contenus/pages/lookbook.json.
 import Base from '../../layouts/Base.astro';
-import reglages from '../../../contenus/reglages.json';
-const l = reglages.lookbook;
+import page from '../../../contenus/pages/lookbook.json';
+
+const dossier = '/images/lookbook';
+let numero = 0;
+const rangees = page.rangees.map((r) => ({
+  ...r,
+  photos: r.photos.map((nom) => ({ nom, numero: ++numero })),
+}));
+const total = numero;
+const deux = (n: number) => String(n).padStart(2, '0');
 ---
-<Base titre={l.titrePage}>
+<Base titre={page.titre} description={`${page.titre} · ${page.sousTitre}`}>
   <section class="lookbook">
-    <h1 class="lookbook__titre">{l.titrePage}</h1>
-    <p class="lookbook__texte">{l.textePage}</p>
+    <header class="lookbook__entete" data-apparition>
+      <h1 class="lookbook__titre">{page.titre}</h1>
+      <p class="lookbook__sous-titre">{page.sousTitre}</p>
+      <p class="lookbook__compte">{deux(total)} photos</p>
+    </header>
+
+    {rangees.map((r) => (
+      <div class:list={['rangee', `rangee--${r.disposition}`]}>
+        {r.photos.map((p) => (
+          <figure class="look" data-apparition>
+            <button type="button" class="look__bouton" data-look={p.numero - 1} aria-label={`Agrandir la photo ${p.numero}`}>
+              <img src={`${dossier}/${p.nom}.jpg`}
+                srcset={`${dossier}/${p.nom}-petit.jpg 640w, ${dossier}/${p.nom}.jpg 1200w`}
+                sizes="(min-width: 900px) 50vw, 100vw"
+                alt={`${page.titre} Harminq, photo ${p.numero}`} width="1200" height="1800"
+                loading={p.numero <= 2 ? 'eager' : 'lazy'} />
+            </button>
+            <figcaption class="look__numero">{deux(p.numero)} / {deux(total)}</figcaption>
+          </figure>
+        ))}
+      </div>
+    ))}
   </section>
+
+  <!-- Visionneuse plein écran -->
+  <div class="visionneuse" data-visionneuse tabindex="-1" hidden role="dialog" aria-modal="true" aria-label="Photo en plein écran">
+    <img class="visionneuse__image" data-visionneuse-image alt="" />
+    <button type="button" class="visionneuse__fermer" data-fermer>Fermer</button>
+    <button type="button" class="visionneuse__nav visionneuse__nav--prec" data-prec aria-label="Photo précédente">←</button>
+    <button type="button" class="visionneuse__nav visionneuse__nav--suiv" data-suiv aria-label="Photo suivante">→</button>
+    <p class="visionneuse__compteur" data-visionneuse-compteur></p>
+  </div>
 </Base>
 
+<script is:inline define:vars={{ liste: rangees.flatMap((r) => r.photos.map((p) => `${dossier}/${p.nom}.jpg`)) }}>
+  window.__lookbook = liste;
+</script>
+
 <style>
-  .lookbook { padding: 120px var(--marge); text-align: center; min-height: 50vh; }
-  .lookbook__titre { margin: 0; font-size: var(--taille-menu); font-weight: 500; text-transform: uppercase; }
-  .lookbook__texte { margin: 12px 0 0; color: var(--texte-discret); }
+  .lookbook { padding: 0 var(--marge); text-transform: uppercase; }
+  .lookbook__entete { padding: 72px 0 64px; text-align: center; }
+  .lookbook__titre { margin: 0; font-size: var(--taille-menu); font-weight: 500; letter-spacing: 0.04em; }
+  .lookbook__sous-titre { margin: 10px 0 0; font-size: var(--taille-petit); }
+  .lookbook__compte { margin: 4px 0 0; font-size: var(--taille-petit); color: var(--texte-discret); }
+
+  /* Rangées : une colonne sur mobile, mise en page magazine sur ordinateur */
+  .rangee { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 8px; }
+  .rangee--duo, .rangee--duo-decale { grid-template-columns: 1fr 1fr; }
+  .rangee--trio { grid-template-columns: 1fr 1fr; }
+  .rangee--trio .look:first-child { grid-column: 1 / -1; } /* mobile : une grande, puis deux côte à côte */
+  .look { margin: 0; }
+  .look__bouton { display: block; width: 100%; padding: 0; cursor: zoom-in; overflow: hidden; background: #f2f2f2; }
+  .look img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; transition: transform 1.2s var(--courbe); }
+  .look__bouton:hover img { transform: scale(1.02); }
+  .look__numero { margin-top: 6px; font-size: 10px; letter-spacing: 0.06em; color: var(--texte-discret); }
+
+  @media (min-width: 900px) {
+    .rangee { grid-template-columns: repeat(12, 1fr); gap: 16px; margin-bottom: 120px; align-items: start; }
+    .rangee--duo .look:nth-child(1) { grid-column: 1 / 7; }
+    .rangee--duo .look:nth-child(2) { grid-column: 7 / 13; }
+    .rangee--trio .look:nth-child(1) { grid-column: 1 / 5; }
+    .rangee--trio .look:nth-child(2) { grid-column: 5 / 9; }
+    .rangee--trio .look:nth-child(3) { grid-column: 9 / 13; }
+    .rangee--duo-decale .look:nth-child(1) { grid-column: 2 / 6; }
+    .rangee--duo-decale .look:nth-child(2) { grid-column: 8 / 12; margin-top: 30%; }
+    .rangee--seule-gauche .look { grid-column: 2 / 6; }
+    .rangee--seule-droite .look { grid-column: 8 / 12; }
+    .rangee--seule-centre .look { grid-column: 5 / 9; }
+  }
+
+  /* Visionneuse */
+  .visionneuse {
+    position: fixed; inset: 0; z-index: 100; background: var(--fond); outline: none;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.35s var(--courbe);
+  }
+  .visionneuse[hidden] { display: none; }
+  .visionneuse.est-ouvert { opacity: 1; }
+  .visionneuse__image { max-width: calc(100vw - 32px); max-height: calc(100svh - 120px); object-fit: contain; transition: opacity 0.25s; }
+  .visionneuse__fermer, .visionneuse__compteur, .visionneuse__nav {
+    position: absolute; font-size: var(--taille-petit); text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .visionneuse__fermer { top: 20px; right: var(--marge); }
+  .visionneuse__compteur { bottom: 20px; left: 0; right: 0; margin: 0; text-align: center; color: var(--texte-discret); }
+  .visionneuse__nav { top: 50%; transform: translateY(-50%); padding: 20px; font-size: 20px; }
+  .visionneuse__nav--prec { left: calc(var(--marge) / 2); }
+  .visionneuse__nav--suiv { right: calc(var(--marge) / 2); }
+  .visionneuse button:hover { opacity: 0.45; }
+  @media (max-width: 899px) { .visionneuse__nav { top: auto; bottom: 6px; transform: none; } }
 </style>
+
+<script>
+  const liste: string[] = (window as any).__lookbook || [];
+  const v = document.querySelector<HTMLElement>('[data-visionneuse]')!;
+  const image = v.querySelector<HTMLImageElement>('[data-visionneuse-image]')!;
+  const compteur = v.querySelector<HTMLElement>('[data-visionneuse-compteur]')!;
+  const deux = (n: number) => String(n).padStart(2, '0');
+  let actuel = 0;
+  let declencheur: HTMLElement | null = null;
+
+  const montrer = (i: number) => {
+    actuel = (i + liste.length) % liste.length;
+    image.src = liste[actuel];
+    image.alt = `Lookbook Harminq, photo ${actuel + 1}`;
+    compteur.textContent = `${deux(actuel + 1)} / ${deux(liste.length)}`;
+  };
+  const ouvrir = (i: number, depuis: HTMLElement) => {
+    declencheur = depuis;
+    montrer(i);
+    v.hidden = false;
+    requestAnimationFrame(() => v.classList.add('est-ouvert'));
+    window.dispatchEvent(new CustomEvent('defilement:arreter'));
+    document.body.style.overflow = 'hidden';
+    v.focus();
+  };
+  const fermer = () => {
+    v.classList.remove('est-ouvert');
+    window.dispatchEvent(new CustomEvent('defilement:reprendre'));
+    document.body.style.overflow = '';
+    setTimeout(() => { v.hidden = true; }, 350);
+    declencheur?.focus();
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-look]').forEach((b) =>
+    b.addEventListener('click', () => ouvrir(Number(b.dataset.look), b)));
+  v.querySelector('[data-fermer]')!.addEventListener('click', fermer);
+  v.querySelector('[data-prec]')!.addEventListener('click', () => montrer(actuel - 1));
+  v.querySelector('[data-suiv]')!.addEventListener('click', () => montrer(actuel + 1));
+  v.addEventListener('click', (e) => { if (e.target === v) fermer(); });
+  document.addEventListener('keydown', (e) => {
+    if (v.hidden) return;
+    if (e.key === 'Escape') fermer();
+    if (e.key === 'ArrowLeft') montrer(actuel - 1);
+    if (e.key === 'ArrowRight') montrer(actuel + 1);
+  });
+  // Glisser du doigt sur mobile
+  let departX = 0;
+  v.addEventListener('touchstart', (e) => { departX = e.touches[0].clientX; }, { passive: true });
+  v.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - departX;
+    if (Math.abs(dx) > 50) montrer(actuel + (dx < 0 ? 1 : -1));
+  });
+</script>
