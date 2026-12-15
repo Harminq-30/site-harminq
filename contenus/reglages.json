@@ -39,9 +39,7 @@
   },
   "lookbook": {
     "libelle": "Lookbook",
-    "lien": "/lookbook",
-    "titrePage": "Lookbook",
-    "textePage": "Bientôt disponible."
+    "lien": "/lookbook"
   },
   "collection": {
     "libelle": "Collection",
