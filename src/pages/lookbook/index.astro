@@ -50,7 +50,8 @@ const deux = (n: number) => String(n).padStart(2, '0');
 </script>
 
 <style>
-  .lookbook { padding: 0 var(--marge); } /* photos collées sous l'en-tête, sans texte */
+  .lookbook { padding: 16px var(--marge) 0; } /* petit espace sous l'en-tête, sans texte */
+  @media (min-width: 900px) { .lookbook { padding-top: 24px; } }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* Rangées : une colonne sur mobile, mise en page magazine sur ordinateur */
