@@ -1,14 +1,45 @@
 {
-  "_aide": "Page Lookbook. Chaque rangée a une disposition : duo (2 photos côte à côte), trio (3 photos), duo-decale (2 photos en escalier), seule-gauche, seule-droite, seule-centre (1 photo). Les photos sont dans public/images/lookbook (version -petit pour mobile).",
+  "_aide": "Page Lookbook. Rangées de photos côte à côte : trio (3 photos) ou duo (2 photos). Sur mobile, un trio = 1 grande + 2 côte à côte. Photos dans public/images/lookbook (version -petit pour mobile).",
   "titre": "Lookbook",
   "sousTitre": "Healin' & Washed Hoodie",
   "rangees": [
-    { "disposition": "duo", "photos": ["lookbook-01", "lookbook-02"] },
-    { "disposition": "seule-droite", "photos": ["lookbook-03"] },
-    { "disposition": "trio", "photos": ["lookbook-04", "lookbook-05", "lookbook-06"] },
-    { "disposition": "duo-decale", "photos": ["lookbook-07", "lookbook-08"] },
-    { "disposition": "seule-centre", "photos": ["lookbook-09"] },
-    { "disposition": "trio", "photos": ["lookbook-10", "lookbook-11", "lookbook-12"] },
-    { "disposition": "seule-gauche", "photos": ["lookbook-13"] }
+    {
+      "disposition": "trio",
+      "photos": [
+        "lookbook-01",
+        "lookbook-02",
+        "lookbook-03"
+      ]
+    },
+    {
+      "disposition": "trio",
+      "photos": [
+        "lookbook-04",
+        "lookbook-05",
+        "lookbook-06"
+      ]
+    },
+    {
+      "disposition": "trio",
+      "photos": [
+        "lookbook-07",
+        "lookbook-08",
+        "lookbook-09"
+      ]
+    },
+    {
+      "disposition": "duo",
+      "photos": [
+        "lookbook-10",
+        "lookbook-11"
+      ]
+    },
+    {
+      "disposition": "duo",
+      "photos": [
+        "lookbook-12",
+        "lookbook-13"
+      ]
+    }
   ]
 }
